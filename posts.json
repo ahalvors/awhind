@@ -1,5 +1,35 @@
 [
   {
+    "date": "2026-11-29",
+    "tag": "Advisory",
+    "read": "3 min",
+    "title": "Two free Windows tools, Q-Dir and DesktopOK, shipped remote-access malware from their official site. If anyone on your team installed or updated them this month, check that PC",
+    "dek": "Researchers at AhnLab found tampered Q-Dir and DesktopOK installers on the official SoftwareOK website, including through the apps' own updates. The real program opens normally while a hidden remote-access tool installs in the background. Here's how to tell if you're affected and what to do.",
+    "body": [
+      "Q-Dir is a free file manager that many people use in place of Windows File Explorer. DesktopOK saves and restores desktop icon layouts. Both come from the same developer and are handed out on the SoftwareOK website. Neither is a household name, but <a href=\"https://www.bleepingcomputer.com/news/security/q-dir-and-desktopok-windows-utilities-compromised-to-push-python-rat/\" target=\"_blank\" rel=\"noopener\">BleepingComputer</a> notes they're used by IT pros, power users and system administrators. That's exactly the kind of machine an attacker wants.",
+      "<strong>What happened.</strong> Security firm AhnLab says some Q-Dir and DesktopOK installers on the official SoftwareOK site were tampered with to carry malware. In AhnLab's words, reported by <a href=\"https://thehackernews.com/2026/11/hackers-trojanize-official-q-dir-and.html\" target=\"_blank\" rel=\"noopener\">The Hacker News</a>: \"malicious files were generated not only when users downloaded the programs directly from the official download page but also during the update process of previously installed legitimate programs.\" So someone who never went back to the website could still be affected.",
+      "<strong>The versions AhnLab confirmed.</strong> Q-Dir 12.83.0.0, 12.84.0.0 and 12.85.0.0, and DesktopOK 12.82.0.0 and 12.85.0.0. AhnLab says not every copy of those versions was infected. It also warns that anyone who recently installed or updated either tool should treat the PC as potentially compromised, whatever version they have.",
+      "<strong>Why it's hard to notice.</strong> The real program opens normally. Behind it, the installer downloads a Python-based remote-access tool that can run commands, move files, take screenshots and collect system details. It keeps itself running with a scheduled task made to look like Microsoft Edge. It also checks which antivirus or endpoint protection is running and reports that back to the attacker. AhnLab says it couldn't tell how the files were replaced or for how long.",
+      "<strong>Why it matters if you're a small business.</strong> Free utilities like these often get installed by whoever is \"good with computers\" in the office, and nobody writes it down. If that PC holds admin access, saved passwords or shared files, a remote-access tool on it reaches all of that.",
+      "<strong>Action items for this weekend.</strong><br>1. <strong>Ask who uses Q-Dir or DesktopOK.</strong> Check the program's About screen or the Windows installed apps list for the version number. Remember they can also run as portable copies that never show up as installed.<br>2. <strong>Check the installer against the published hash.</strong> BleepingComputer says users should compare downloads to the SHA-256 posted on the official download page. On Windows you can get a file's hash with:",
+      "<pre><code>Get-FileHash .\\&lt;installer-file&gt;.exe -Algorithm SHA256</code></pre>",
+      "3. <strong>Uninstalling isn't enough.</strong> AhnLab says removing or reinstalling the program \"may not remove a Python RAT that has already been installed.\" Look for the RAT's script, named `py_client_dsv2.py` per AhnLab, and for scheduled tasks you didn't create. In PowerShell:",
+      "<pre><code>Get-ChildItem C:\\ProgramData -Recurse -Filter py_client_dsv2.py -ErrorAction SilentlyContinue\nGet-ScheduledTask | Where-Object { $_.TaskName -like \"*Edge*\" } | Select-Object TaskPath, TaskName</code></pre>",
+      "Microsoft Edge does create its own update tasks, so a task with \"Edge\" in the name isn't proof by itself. One you can't explain is worth a closer look.<br>4. <strong>Block the attacker's servers.</strong> AhnLab's report names the download host `mail.c1a2[.]top` and the control server `8.210.69[.]51` on port 9876. Add both to your firewall or DNS filter blocklist, and check your logs for past connections.<br>5. <strong>Update your antivirus and run a full scan.</strong> That's AhnLab's own advice after checking for the files and tasks above.<br>6. <strong>If you find any of it, treat the PC as compromised.</strong> Our own advice: take it off the network, change the passwords that were used or saved on it from a different, clean device, and plan to rebuild it rather than clean it.",
+      "Not sure whether anyone in your office installed these tools, or what to do with a PC that did? Call us at +1 (925) 248-3463."
+    ],
+    "sources": [
+      [
+        "BleepingComputer: Q-Dir and DesktopOK Windows utilities compromised to push Python RAT, Nov. 28, 2026",
+        "https://www.bleepingcomputer.com/news/security/q-dir-and-desktopok-windows-utilities-compromised-to-push-python-rat/"
+      ],
+      [
+        "The Hacker News: Hackers Trojanize Official Q-Dir and DesktopOK Downloads to Deliver Remote Access Malware, Nov. 27, 2026",
+        "https://thehackernews.com/2026/11/hackers-trojanize-official-q-dir-and.html"
+      ]
+    ]
+  },
+  {
     "date": "2026-11-28",
     "tag": "Advisory",
     "read": "3 min",

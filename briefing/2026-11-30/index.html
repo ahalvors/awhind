@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="RealVNC says a memory-safety bug in its UDP-based connections could let an attacker run code remotely, and on some platforms as root, without a password. It affects cloud-brokered and direct connections, desktop and mobile. RealVNC isn&#039;t aware of attacks yet. Here&#039;s what to update and how to check.">
+<title>RealVNC fixed a critical flaw that lets attackers run code on a PC before anyone logs in. If your office uses RealVNC to reach computers remotely, update the server and viewer apps today — AWHIND Daily Briefing</title>
+<link rel="canonical" href="https://awhind.com/briefing/2026-11-30/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='16' fill='%230B0F17'/%3E%3Ccircle cx='50' cy='50' r='16' fill='%23DD4E1E'/%3E%3C/svg%3E">
+
+<!-- Open Graph -->
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://awhind.com/briefing/2026-11-30/">
+<meta property="og:title" content="RealVNC fixed a critical flaw that lets attackers run code on a PC before anyone logs in. If your office uses RealVNC to reach computers remotely, update the server and viewer apps today">
+<meta property="og:description" content="RealVNC says a memory-safety bug in its UDP-based connections could let an attacker run code remotely, and on some platforms as root, without a password. It affects cloud-brokered and direct connections, desktop and mobile. RealVNC isn&#039;t aware of attacks yet. Here&#039;s what to update and how to check.">
+<meta property="og:site_name" content="AWHIND">
+
+<!-- Twitter Card -->
+<meta name="twitter:title" content="RealVNC fixed a critical flaw that lets attackers run code on a PC before anyone logs in. If your office uses RealVNC to reach computers remotely, update the server and viewer apps today">
+<meta name="twitter:description" content="RealVNC says a memory-safety bug in its UDP-based connections could let an attacker run code remotely, and on some platforms as root, without a password. It affects cloud-brokered and direct connections, desktop and mobile. RealVNC isn&#039;t aware of attacks yet. Here&#039;s what to update and how to check.">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "RealVNC fixed a critical flaw that lets attackers run code on a PC before anyone logs in. If your office uses RealVNC to reach computers remotely, update the server and viewer apps today",
+  "description": "RealVNC says a memory-safety bug in its UDP-based connections could let an attacker run code remotely, and on some platforms as root, without a password. It affects cloud-brokered and direct connections, desktop and mobile. RealVNC isn't aware of attacks yet. Here's what to update and how to check.",
+  "datePublished": "2026-11-30",
+  "url": "https://awhind.com/briefing/2026-11-30/",
+  "author": {
+    "@type": "Organization",
+    "name": "AWHIND",
+    "url": "https://awhind.com",
+    "telephone": "+19252483463"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "AWHIND",
+    "url": "https://awhind.com",
+    "telephone": "+19252483463"
+  }
+}
+</script>
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+
+  :root{
+    --bg:#F1F2ED;
+    --bg-elevated:#FFFFFF;
+    --bg-sunken:#E7E8E1;
+    --text:#0B0F17;
+    --text-secondary:#566072;
+    --text-tertiary:#848d9b;
+    --line:#D9DAD2;
+    --line-strong:#c2c4ba;
+    --accent:#DD4E1E;
+    --accent-contrast:#FFFFFF;
+    --shadow: 0 1px 2px rgba(11,15,23,.04), 0 8px 24px rgba(11,15,23,.06);
+    --serif: 'Newsreader', Georgia, 'Times New Roman', serif;
+    --sans: 'IBM Plex Sans', -apple-system, 'Segoe UI', Roboto, sans-serif;
+    --mono: 'IBM Plex Mono', 'SF Mono', Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#0A0D14;
+      --bg-elevated:#12161F;
+      --bg-sunken:#080A10;
+      --text:#EEF0F4;
+      --text-secondary:#9AA3B4;
+      --text-tertiary:#6d7688;
+      --line:#232838;
+      --line-strong:#323951;
+      --accent:#FF7A47;
+      --accent-contrast:#0A0D14;
+      --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 28px rgba(0,0,0,.4);
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#0A0D14;
+    --bg-elevated:#12161F;
+    --bg-sunken:#080A10;
+    --text:#EEF0F4;
+    --text-secondary:#9AA3B4;
+    --text-tertiary:#6d7688;
+    --line:#232838;
+    --line-strong:#323951;
+    --accent:#FF7A47;
+    --accent-contrast:#0A0D14;
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 28px rgba(0,0,0,.4);
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0; background:var(--bg); color:var(--text);
+    font-family:var(--sans); font-size:16px; line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;}
+  h1,h2{font-family:var(--serif); font-weight:500; margin:0; text-wrap:balance; letter-spacing:-0.01em;}
+  .mono{font-family:var(--mono);}
+  .wrap{max-width:1120px; margin:0 auto; padding:0 28px;}
+  .btn{
+    display:inline-flex; align-items:center; gap:8px; font-family:var(--mono); font-size:13px;
+    letter-spacing:.04em; text-transform:uppercase; padding:12px 20px; border-radius:2px;
+    text-decoration:none; cursor:pointer; border:1px solid transparent;
+  }
+  .btn-ghost{border-color:var(--line-strong); color:var(--text);}
+  .btn-ghost:hover{border-color:var(--accent); color:var(--accent);}
+  .btn-sm{padding:8px 14px; font-size:11px;}
+
+  nav.wrap{display:flex; align-items:center; justify-content:space-between; padding-top:18px; padding-bottom:18px;}
+  .brand{font-family:var(--serif); font-weight:600; font-size:21px; letter-spacing:-.01em; text-decoration:none; color:var(--text); display:flex; align-items:center; gap:9px;}
+  .brand .mark{width:9px;height:9px;background:var(--accent);display:inline-block;}
+
+  article{max-width:720px; margin:44px auto; padding:0 28px;}
+  .meta{font-family:var(--mono); font-size:11.5px; color:var(--text-tertiary); letter-spacing:.03em; margin-bottom:16px;}
+  article h1{font-size:32px; line-height:1.15;}
+  .dek{font-size:16px; color:var(--text-secondary); margin-top:14px; font-family:var(--serif); font-style:italic;}
+  .article-body{margin-top:28px; font-size:15.5px; color:var(--text); max-width:60ch;}
+  .article-body p{margin:0 0 18px;}
+  .article-body strong{font-weight:600;}
+  .article-body .stat-inline{font-family:var(--mono); color:var(--accent); font-weight:600;}
+  .article-body pre{font-family:var(--mono); font-size:13px; line-height:1.45; background:var(--bg-sunken); border:1px solid var(--line); padding:14px 16px; overflow-x:auto; margin:0 0 18px; white-space:pre;}
+  .article-body pre code{font-family:inherit; font-size:inherit;}
+  .article-sources{margin-top:32px; padding-top:20px; border-top:1px solid var(--line); font-size:12px; color:var(--text-tertiary);}
+  .article-sources a{color:var(--text-secondary); text-decoration:underline; text-decoration-color:var(--line-strong);}
+  .back-link{margin-top:32px; display:inline-block;}
+</style>
+<meta property="og:image" content="https://awhind.com/images/og/briefing/2026-11-30.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Preview card: RealVNC fixed a critical flaw that lets attackers run code on a PC before anyone logs in. If your office uses RealVNC to reach computers remotely, update the server and viewer apps today">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@awhxtech">
+<meta name="twitter:image" content="https://awhind.com/images/og/briefing/2026-11-30.png">
+<meta name="twitter:image:alt" content="Preview card: RealVNC fixed a critical flaw that lets attackers run code on a PC before anyone logs in. If your office uses RealVNC to reach computers remotely, update the server and viewer apps today">
+</head>
+<body>
+
+<nav class="wrap">
+  <a href="/" class="brand"><span class="mark"></span>AWHIND</a>
+  <div>
+    <a href="/#briefing" class="btn btn-ghost btn-sm">← All Briefings</a>
+  </div>
+</nav>
+
+<article>
+  <div class="meta">Nov 30, 2026 &middot; Advisory &middot; 3 min read</div>
+  <h1>RealVNC fixed a critical flaw that lets attackers run code on a PC before anyone logs in. If your office uses RealVNC to reach computers remotely, update the server and viewer apps today</h1>
+  <div class="dek">RealVNC says a memory-safety bug in its UDP-based connections could let an attacker run code remotely, and on some platforms as root, without a password. It affects cloud-brokered and direct connections, desktop and mobile. RealVNC isn't aware of attacks yet. Here's what to update and how to check.</div>
+  <div class="article-body">
+    <p>RealVNC is remote-access software. It's how a lot of small offices, and a lot of IT providers, reach a computer from somewhere else. That makes it a door into your network, and this week RealVNC published a fix for a serious problem with that door.</p>
+    <p><strong>What happened.</strong> In its <a href="https://help.realvnc.com/hc/en-us/articles/40824627217949-Security-Advisory-UDP-based-connection-vulnerability" target="_blank" rel="noopener">security advisory</a> (RVNC-2026-001, CVE-2026-137738), RealVNC says it fixed a memory-safety vulnerability in UDP-based connections that "could potentially be exploited to execute code remotely or cause the software to crash, pre-authentication." Pre-authentication means before anyone signs in. RealVNC adds that it "could allow an attacker to remotely execute code as root on certain platforms." It rates the flaw Critical, CVSS 9.8.</p>
+    <p><strong>Who's affected.</strong> RealVNC says it "affects all customers using our cloud-hosted connectivity and manually configured direct connections (including offline licensed/on-premises deployments)." Only TCP-only direct connections are not exposed. Both sides of the connection are on the list: the Server app on the computer you connect to, and the Viewer you connect from.</p>
+    <p><strong>The good news.</strong> RealVNC says that at the time of publication it is "not aware of any active exploitation in the wild." <a href="https://www.heise.de/en/news/RealVNC-flaw-lets-attackers-inject-code-without-logging-in-11540645.html" target="_blank" rel="noopener">heise online</a> reports the updates have been on RealVNC's download page since Nov. 20. That's a head start. Use it before someone figures out how to attack this.</p>
+    <p><strong>Affected and fixed versions, from RealVNC's advisory.</strong><br>- RealVNC Server 6.4.0 to 7.19.0: update to <strong>7.19.1</strong><br>- RealVNC Viewer 8.4.0 to 8.6.1: update to <strong>8.6.2</strong><br>- RealVNC Connect app 8.6.1 and earlier: update to <strong>8.6.2</strong><br>- RealVNC Classic Viewer 6.4.0 to 7.18.2: update to <strong>7.18.3</strong><br>- RealVNC On-Demand Assist 3.4.1 and earlier: update to <strong>3.5.0</strong><br>- RealVNC Viewer for iOS/iPadOS and Android 4.9.5 and earlier: update to <strong>4.9.6</strong><br>- RealVNC Server for iOS/iPadOS 2.8.1 and earlier: update to <strong>2.8.2</strong>; Server for Android 2.8.3 and earlier: update to <strong>2.8.4</strong></p>
+    <p><strong>Why it matters if you're a small business.</strong> Remote-access tools tend to get installed once and forgotten. A vendor sets one up, a former employee used it to work from home, or it's on the front-desk PC so someone can help from offsite. If that copy is old, it's now the weakest lock on the building.</p>
+    <p><strong>Action items for today.</strong><br>1. <strong>Find every copy.</strong> Ask your team and your IT provider who uses RealVNC, on which computers, phones and tablets. On a Windows PC, this PowerShell command lists installed VNC software and its version:</p>
+    <pre><code>Get-ItemProperty HKLM:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*, HKLM:\Software\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\* | Where-Object { $_.DisplayName -like "*VNC*" } | Select-Object DisplayName, DisplayVersion</code></pre>
+    <p>2. <strong>Update the Server, Viewer and Connect app.</strong> RealVNC's advice is to download the latest versions from <a href="https://www.realvnc.com/en/connect/download/" target="_blank" rel="noopener">realvnc.com/en/connect/download</a> and install them on each device. Update both ends, the computers you connect to and the ones you connect from.<br>3. <strong>Don't forget Classic Viewer and On-Demand Assist.</strong> Classic Viewer comes from manage.realvnc.com under Downloads. For On-Demand Assist, RealVNC says to get the new version and have users delete any older copies they downloaded before.<br>4. <strong>Check phones and tablets.</strong> The mobile apps should update on their own through the App Store and Google Play, but open the store and confirm.<br>5. <strong>Ask your IT provider for confirmation.</strong> If someone else manages your computers, ask them in writing whether they use RealVNC with you and whether every copy is on the fixed version.<br>6. <strong>Shrink the door while you're at it.</strong> Our own advice: remove remote-access software from any computer that no longer needs it, and keep remote access behind your VPN or the vendor's sign-in with multi-factor turned on, rather than open directly to the internet.</p>
+    <p>Not sure what remote-access tools are on your office computers, or who installed them? Call us at +1 (925) 248-3463.</p>
+  </div>
+  <div class="article-sources">
+    Sources: <a href="https://help.realvnc.com/hc/en-us/articles/40824627217949-Security-Advisory-UDP-based-connection-vulnerability" target="_blank" rel="noopener">RealVNC: Security Advisory: UDP-based connection vulnerability (RVNC-2026-001, CVE-2026-137738)</a> &middot; <a href="https://help.realvnc.com/hc/en-us/articles/40771619303325-RealVNC-Server-7-19-1" target="_blank" rel="noopener">RealVNC: RealVNC Server 7.19.1 release notes</a> &middot; <a href="https://www.heise.de/en/news/RealVNC-flaw-lets-attackers-inject-code-without-logging-in-11540645.html" target="_blank" rel="noopener">heise online: RealVNC flaw lets attackers inject code without logging in, Nov. 27, 2026</a> &middot; <a href="https://isc.sans.edu/podcastdetail/10196" target="_blank" rel="noopener">SANS Internet Storm Center StormCast, Nov. 30, 2026</a>
+  </div>
+  <a href="/#briefing" class="btn btn-ghost btn-sm back-link">← All Briefings</a>
+</article>
+
+</body>
+</html>

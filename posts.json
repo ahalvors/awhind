@@ -1,5 +1,42 @@
 [
   {
+    "date": "2026-11-30",
+    "tag": "Advisory",
+    "read": "3 min",
+    "title": "RealVNC fixed a critical flaw that lets attackers run code on a PC before anyone logs in. If your office uses RealVNC to reach computers remotely, update the server and viewer apps today",
+    "dek": "RealVNC says a memory-safety bug in its UDP-based connections could let an attacker run code remotely, and on some platforms as root, without a password. It affects cloud-brokered and direct connections, desktop and mobile. RealVNC isn't aware of attacks yet. Here's what to update and how to check.",
+    "body": [
+      "RealVNC is remote-access software. It's how a lot of small offices, and a lot of IT providers, reach a computer from somewhere else. That makes it a door into your network, and this week RealVNC published a fix for a serious problem with that door.",
+      "<strong>What happened.</strong> In its <a href=\"https://help.realvnc.com/hc/en-us/articles/40824627217949-Security-Advisory-UDP-based-connection-vulnerability\" target=\"_blank\" rel=\"noopener\">security advisory</a> (RVNC-2026-001, CVE-2026-137738), RealVNC says it fixed a memory-safety vulnerability in UDP-based connections that \"could potentially be exploited to execute code remotely or cause the software to crash, pre-authentication.\" Pre-authentication means before anyone signs in. RealVNC adds that it \"could allow an attacker to remotely execute code as root on certain platforms.\" It rates the flaw Critical, CVSS 9.8.",
+      "<strong>Who's affected.</strong> RealVNC says it \"affects all customers using our cloud-hosted connectivity and manually configured direct connections (including offline licensed/on-premises deployments).\" Only TCP-only direct connections are not exposed. Both sides of the connection are on the list: the Server app on the computer you connect to, and the Viewer you connect from.",
+      "<strong>The good news.</strong> RealVNC says that at the time of publication it is \"not aware of any active exploitation in the wild.\" <a href=\"https://www.heise.de/en/news/RealVNC-flaw-lets-attackers-inject-code-without-logging-in-11540645.html\" target=\"_blank\" rel=\"noopener\">heise online</a> reports the updates have been on RealVNC's download page since Nov. 20. That's a head start. Use it before someone figures out how to attack this.",
+      "<strong>Affected and fixed versions, from RealVNC's advisory.</strong><br>- RealVNC Server 6.4.0 to 7.19.0: update to <strong>7.19.1</strong><br>- RealVNC Viewer 8.4.0 to 8.6.1: update to <strong>8.6.2</strong><br>- RealVNC Connect app 8.6.1 and earlier: update to <strong>8.6.2</strong><br>- RealVNC Classic Viewer 6.4.0 to 7.18.2: update to <strong>7.18.3</strong><br>- RealVNC On-Demand Assist 3.4.1 and earlier: update to <strong>3.5.0</strong><br>- RealVNC Viewer for iOS/iPadOS and Android 4.9.5 and earlier: update to <strong>4.9.6</strong><br>- RealVNC Server for iOS/iPadOS 2.8.1 and earlier: update to <strong>2.8.2</strong>; Server for Android 2.8.3 and earlier: update to <strong>2.8.4</strong>",
+      "<strong>Why it matters if you're a small business.</strong> Remote-access tools tend to get installed once and forgotten. A vendor sets one up, a former employee used it to work from home, or it's on the front-desk PC so someone can help from offsite. If that copy is old, it's now the weakest lock on the building.",
+      "<strong>Action items for today.</strong><br>1. <strong>Find every copy.</strong> Ask your team and your IT provider who uses RealVNC, on which computers, phones and tablets. On a Windows PC, this PowerShell command lists installed VNC software and its version:",
+      "<pre><code>Get-ItemProperty HKLM:\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\*, HKLM:\\Software\\WOW6432Node\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\* | Where-Object { $_.DisplayName -like \"*VNC*\" } | Select-Object DisplayName, DisplayVersion</code></pre>",
+      "2. <strong>Update the Server, Viewer and Connect app.</strong> RealVNC's advice is to download the latest versions from <a href=\"https://www.realvnc.com/en/connect/download/\" target=\"_blank\" rel=\"noopener\">realvnc.com/en/connect/download</a> and install them on each device. Update both ends, the computers you connect to and the ones you connect from.<br>3. <strong>Don't forget Classic Viewer and On-Demand Assist.</strong> Classic Viewer comes from manage.realvnc.com under Downloads. For On-Demand Assist, RealVNC says to get the new version and have users delete any older copies they downloaded before.<br>4. <strong>Check phones and tablets.</strong> The mobile apps should update on their own through the App Store and Google Play, but open the store and confirm.<br>5. <strong>Ask your IT provider for confirmation.</strong> If someone else manages your computers, ask them in writing whether they use RealVNC with you and whether every copy is on the fixed version.<br>6. <strong>Shrink the door while you're at it.</strong> Our own advice: remove remote-access software from any computer that no longer needs it, and keep remote access behind your VPN or the vendor's sign-in with multi-factor turned on, rather than open directly to the internet.",
+      "Not sure what remote-access tools are on your office computers, or who installed them? Call us at +1 (925) 248-3463."
+    ],
+    "sources": [
+      [
+        "RealVNC: Security Advisory: UDP-based connection vulnerability (RVNC-2026-001, CVE-2026-137738)",
+        "https://help.realvnc.com/hc/en-us/articles/40824627217949-Security-Advisory-UDP-based-connection-vulnerability"
+      ],
+      [
+        "RealVNC: RealVNC Server 7.19.1 release notes",
+        "https://help.realvnc.com/hc/en-us/articles/40771619303325-RealVNC-Server-7-19-1"
+      ],
+      [
+        "heise online: RealVNC flaw lets attackers inject code without logging in, Nov. 27, 2026",
+        "https://www.heise.de/en/news/RealVNC-flaw-lets-attackers-inject-code-without-logging-in-11540645.html"
+      ],
+      [
+        "SANS Internet Storm Center StormCast, Nov. 30, 2026",
+        "https://isc.sans.edu/podcastdetail/10196"
+      ]
+    ]
+  },
+  {
     "date": "2026-11-29",
     "tag": "Advisory",
     "read": "3 min",

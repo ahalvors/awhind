@@ -99,12 +99,13 @@ let articleCount = 0;
 // ========== GENERATE BRIEFING PAGES ==========
 posts.forEach(post => {
   briefingCount++;
-  const dateDir = path.join(briefingDir, post.date);
+  const briefingSlug = post.slug || post.date;
+  const dateDir = path.join(briefingDir, briefingSlug);
   if (!fs.existsSync(dateDir)) {
     fs.mkdirSync(dateDir, { recursive: true });
   }
 
-  const canonicalUrl = `https://awhind.com/briefing/${post.date}/`;
+  const canonicalUrl = `https://awhind.com/briefing/${briefingSlug}/`;
   const ogTitle = escapeHtml(post.title);
   const ogDescription = escapeHtml(stripHtml(post.dek));
   const jsonLd = {

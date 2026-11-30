@@ -4,7 +4,7 @@
   python3 scripts/gen_og_cards.py           # default + any missing article/briefing cards
   python3 scripts/gen_og_cards.py --force   # regenerate everything
 
-Outputs: images/og/default.png, images/og/articles/<slug>.png, images/og/briefing/<date>.png.
+Outputs: images/og/default.png, images/og/articles/<slug>.png, images/og/briefing/<slug-or-date>.png.
 build-og.js falls back to default.png when a card is missing, so a new post is never
 left without a preview; run this script when publishing to give it its own card.
 """
@@ -81,7 +81,8 @@ def main():
         p = os.path.join(og, 'articles', a['slug'] + '.png')
         if force or not os.path.exists(p): card(a['title'], 'Article', p)
     for b in json.load(open(os.path.join(ROOT, 'posts.json'))):
-        p = os.path.join(og, 'briefing', b['date'] + '.png')
+        slug = b.get('slug') or b['date']
+        p = os.path.join(og, 'briefing', slug + '.png')
         if force or not os.path.exists(p): card(b['title'], 'Briefing · ' + b['date'], p)
 
 if __name__ == '__main__':

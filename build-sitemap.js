@@ -21,7 +21,7 @@ const staticUrls = [
 ];
 
 const briefingUrls = posts.map(post => ({
-  loc: `https://awhind.com/briefing/${post.date}/`,
+  loc: `https://awhind.com/briefing/${post.slug || post.date}/`,
   lastmod: post.date,
   priority: '0.6'
 }));

@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="easyDNS says it found an unauthorized login to its own AWS account on Nov. 26, and that the breach also exposed customer contact data and easyMail passwords stored in a weak form. Customers reported unauthorized use of stored keys; the company has not described specific activity in any customer&#039;s AWS account. Here&#039;s what to do today.">
+<title>easyDNS was breached, and AWS keys some customers stored with the registrar were exposed. If you kept a key in its control panel, deactivate and replace it today, then check CloudTrail and billing for activity you didn&#039;t do — AWHIND Daily Briefing</title>
+<link rel="canonical" href="https://awhind.com/briefing/2026-11-30-easydns/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='16' fill='%230B0F17'/%3E%3Ccircle cx='50' cy='50' r='16' fill='%23DD4E1E'/%3E%3C/svg%3E">
+
+<!-- Open Graph -->
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://awhind.com/briefing/2026-11-30-easydns/">
+<meta property="og:title" content="easyDNS was breached, and AWS keys some customers stored with the registrar were exposed. If you kept a key in its control panel, deactivate and replace it today, then check CloudTrail and billing for activity you didn&#039;t do">
+<meta property="og:description" content="easyDNS says it found an unauthorized login to its own AWS account on Nov. 26, and that the breach also exposed customer contact data and easyMail passwords stored in a weak form. Customers reported unauthorized use of stored keys; the company has not described specific activity in any customer&#039;s AWS account. Here&#039;s what to do today.">
+<meta property="og:site_name" content="AWHIND">
+
+<!-- Twitter Card -->
+<meta name="twitter:title" content="easyDNS was breached, and AWS keys some customers stored with the registrar were exposed. If you kept a key in its control panel, deactivate and replace it today, then check CloudTrail and billing for activity you didn&#039;t do">
+<meta name="twitter:description" content="easyDNS says it found an unauthorized login to its own AWS account on Nov. 26, and that the breach also exposed customer contact data and easyMail passwords stored in a weak form. Customers reported unauthorized use of stored keys; the company has not described specific activity in any customer&#039;s AWS account. Here&#039;s what to do today.">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "easyDNS was breached, and AWS keys some customers stored with the registrar were exposed. If you kept a key in its control panel, deactivate and replace it today, then check CloudTrail and billing for activity you didn't do",
+  "description": "easyDNS says it found an unauthorized login to its own AWS account on Nov. 26, and that the breach also exposed customer contact data and easyMail passwords stored in a weak form. Customers reported unauthorized use of stored keys; the company has not described specific activity in any customer's AWS account. Here's what to do today.",
+  "datePublished": "2026-11-30",
+  "url": "https://awhind.com/briefing/2026-11-30-easydns/",
+  "author": {
+    "@type": "Organization",
+    "name": "AWHIND",
+    "url": "https://awhind.com",
+    "telephone": "+19252483463"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "AWHIND",
+    "url": "https://awhind.com",
+    "telephone": "+19252483463"
+  }
+}
+</script>
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+
+  :root{
+    --bg:#F1F2ED;
+    --bg-elevated:#FFFFFF;
+    --bg-sunken:#E7E8E1;
+    --text:#0B0F17;
+    --text-secondary:#566072;
+    --text-tertiary:#848d9b;
+    --line:#D9DAD2;
+    --line-strong:#c2c4ba;
+    --accent:#DD4E1E;
+    --accent-contrast:#FFFFFF;
+    --shadow: 0 1px 2px rgba(11,15,23,.04), 0 8px 24px rgba(11,15,23,.06);
+    --serif: 'Newsreader', Georgia, 'Times New Roman', serif;
+    --sans: 'IBM Plex Sans', -apple-system, 'Segoe UI', Roboto, sans-serif;
+    --mono: 'IBM Plex Mono', 'SF Mono', Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#0A0D14;
+      --bg-elevated:#12161F;
+      --bg-sunken:#080A10;
+      --text:#EEF0F4;
+      --text-secondary:#9AA3B4;
+      --text-tertiary:#6d7688;
+      --line:#232838;
+      --line-strong:#323951;
+      --accent:#FF7A47;
+      --accent-contrast:#0A0D14;
+      --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 28px rgba(0,0,0,.4);
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#0A0D14;
+    --bg-elevated:#12161F;
+    --bg-sunken:#080A10;
+    --text:#EEF0F4;
+    --text-secondary:#9AA3B4;
+    --text-tertiary:#6d7688;
+    --line:#232838;
+    --line-strong:#323951;
+    --accent:#FF7A47;
+    --accent-contrast:#0A0D14;
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 28px rgba(0,0,0,.4);
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0; background:var(--bg); color:var(--text);
+    font-family:var(--sans); font-size:16px; line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;}
+  h1,h2{font-family:var(--serif); font-weight:500; margin:0; text-wrap:balance; letter-spacing:-0.01em;}
+  .mono{font-family:var(--mono);}
+  .wrap{max-width:1120px; margin:0 auto; padding:0 28px;}
+  .btn{
+    display:inline-flex; align-items:center; gap:8px; font-family:var(--mono); font-size:13px;
+    letter-spacing:.04em; text-transform:uppercase; padding:12px 20px; border-radius:2px;
+    text-decoration:none; cursor:pointer; border:1px solid transparent;
+  }
+  .btn-ghost{border-color:var(--line-strong); color:var(--text);}
+  .btn-ghost:hover{border-color:var(--accent); color:var(--accent);}
+  .btn-sm{padding:8px 14px; font-size:11px;}
+
+  nav.wrap{display:flex; align-items:center; justify-content:space-between; padding-top:18px; padding-bottom:18px;}
+  .brand{font-family:var(--serif); font-weight:600; font-size:21px; letter-spacing:-.01em; text-decoration:none; color:var(--text); display:flex; align-items:center; gap:9px;}
+  .brand .mark{width:9px;height:9px;background:var(--accent);display:inline-block;}
+
+  article{max-width:720px; margin:44px auto; padding:0 28px;}
+  .meta{font-family:var(--mono); font-size:11.5px; color:var(--text-tertiary); letter-spacing:.03em; margin-bottom:16px;}
+  article h1{font-size:32px; line-height:1.15;}
+  .dek{font-size:16px; color:var(--text-secondary); margin-top:14px; font-family:var(--serif); font-style:italic;}
+  .article-body{margin-top:28px; font-size:15.5px; color:var(--text); max-width:60ch;}
+  .article-body p{margin:0 0 18px;}
+  .article-body strong{font-weight:600;}
+  .article-body .stat-inline{font-family:var(--mono); color:var(--accent); font-weight:600;}
+  .article-body pre{font-family:var(--mono); font-size:13px; line-height:1.45; background:var(--bg-sunken); border:1px solid var(--line); padding:14px 16px; overflow-x:auto; margin:0 0 18px; white-space:pre;}
+  .article-body pre code{font-family:inherit; font-size:inherit;}
+  .article-sources{margin-top:32px; padding-top:20px; border-top:1px solid var(--line); font-size:12px; color:var(--text-tertiary);}
+  .article-sources a{color:var(--text-secondary); text-decoration:underline; text-decoration-color:var(--line-strong);}
+  .back-link{margin-top:32px; display:inline-block;}
+</style>
+<meta property="og:image" content="https://awhind.com/images/og/briefing/2026-11-30-easydns.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Preview card: easyDNS was breached, and AWS keys some customers stored with the registrar were exposed. If you kept a key in its control panel, deactivate and replace it today, then check CloudTrail and billing for activity you didn&#039;t do">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@awhxtech">
+<meta name="twitter:image" content="https://awhind.com/images/og/briefing/2026-11-30-easydns.png">
+<meta name="twitter:image:alt" content="Preview card: easyDNS was breached, and AWS keys some customers stored with the registrar were exposed. If you kept a key in its control panel, deactivate and replace it today, then check CloudTrail and billing for activity you didn&#039;t do">
+</head>
+<body>
+
+<nav class="wrap">
+  <a href="/" class="brand"><span class="mark"></span>AWHIND</a>
+  <div>
+    <a href="/#briefing" class="btn btn-ghost btn-sm">← All Briefings</a>
+  </div>
+</nav>
+
+<article>
+  <div class="meta">Nov 30, 2026 &middot; Advisory &middot; 4 min read</div>
+  <h1>easyDNS was breached, and AWS keys some customers stored with the registrar were exposed. If you kept a key in its control panel, deactivate and replace it today, then check CloudTrail and billing for activity you didn't do</h1>
+  <div class="dek">easyDNS says it found an unauthorized login to its own AWS account on Nov. 26, and that the breach also exposed customer contact data and easyMail passwords stored in a weak form. Customers reported unauthorized use of stored keys; the company has not described specific activity in any customer's AWS account. Here's what to do today.</div>
+  <div class="article-body">
+    <p>easyDNS is a Canadian domain registrar and DNS provider. A lot of small businesses keep their domains there, and some also paste their own AWS keys into its control panel so DNS stays in sync with Amazon Route 53. Last week those keys — and more — were exposed.</p>
+    <p><strong>What happened.</strong> On the morning of Nov. 26, easyDNS says it became aware of an unauthorized login to its own AWS account, and that it received reports of unauthorized use of some customers' "bring your own key" credentials stored for its easyRoute53 integration. It emailed those customers the same day with the instruction in capitals: "PLEASE ROTATE YOUR AWS KEYS IMMEDIATELY." It also turned the Route 53 integration off.</p>
+    <p>By about 5 p.m. Eastern that day, the company says its forensics had confirmed the entry point and contained the attack. That's when it found "the breach went beyond the AWS keys." It published a fuller notice on Nov. 27 and a progress update this morning.</p>
+    <p><strong>What was exposed.</strong> easyDNS says the affected data varies by customer. It may include names, email and postal addresses, phone and fax numbers, and limited billing data. For customers on recurring billing, that billing data may include the last four card digits, the expiry date, the postal code, and the billing name, address, and phone number. The company says full credit card numbers were not obtained; card payments go through Stripe and PayPal.</p>
+    <p>If you use easyMail, the company says your mailbox password was stored in a weak form and that stored form was exposed. Weaker passwords may be easier to crack, so change that password even if you think it's strong — and change it anywhere else you reused it. easyDNS says it has since strengthened how it stores those passwords. That helps going forward. It doesn't protect the copies that were already taken.</p>
+    <p><strong>What was not taken.</strong> easyDNS says control-panel passwords, REST API keys, dynamic DNS tokens, and account recovery codes and security questions were not exposed. It is still forcing a control-panel password reset at your next login, as a precaution. It also says domains, DNS, email, SSL certificates, and web forwarding kept running.</p>
+    <p><strong>Why the AWS keys matter.</strong> The stored keys exist because of easyRoute53, which keeps DNS records in sync between easyDNS and Amazon Route 53. In the custom setup, the customer pastes an AWS access key and secret into the control panel so the service can push DNS changes into their AWS account. A stolen key is a working credential for that AWS account until you deactivate or replace it. How far it reaches depends on the permissions attached to it: a key limited to Route 53 can change DNS records; a broader key can reach whatever else it was allowed to touch.</p>
+    <p>Customers reported unauthorized use of some stored keys, and on Nov. 26 the company said it suspected more than one compromised key. Neither of its notices describes specific activity inside any customer's AWS account. Treat those reports as a reason to check your own account today, not as confirmation of what was done with any particular key.</p>
+    <p><strong>Why it matters if you're a small business.</strong> A key sitting in a vendor's control panel is easy to forget. If it was created years ago with wider permissions than Route 53 needed, someone who got it has a door into billing, servers, or data — not just DNS — until you shut that key off.</p>
+    <p><strong>Action items for today.</strong><br>1. <strong>Rotate any AWS key you stored in the easyDNS control panel.</strong> Create a new key, update the applications that use it, then deactivate and delete the old one. Do this even if you aren't sure the old key was used. easyDNS turned easyRoute53 off on Nov. 26; its update this morning said it expected to bring the integration back later today, so have the new key ready.<br>2. <strong>Check the AWS account that key belongs to for activity you didn't do.</strong> Review CloudTrail history. Look in IAM for new keys, roles, or policies you didn't create. Check resources in every region, and review your AWS billing for charges you don't recognize.<br>3. <strong>Change your easyMail password</strong>, and change it on any other service where you reused it.<br>4. <strong>Complete the control-panel password reset</strong> when easyDNS prompts you at your next login.<br>5. <strong>Turn on multi-factor authentication</strong> on your AWS account, your easyDNS login, and your email, if it isn't on already. Our advice: don't leave long-term AWS keys with a vendor if you can avoid it. AWS recommends giving outside services access with IAM roles and temporary credentials instead.<br>6. <strong>Watch for phishing.</strong> Your contact information may have been exposed. Be wary of messages that use this news, or that ask you to "verify" your domain or AWS account. Open those sites by typing the address yourself.</p>
+    <p>Not sure whether anyone in your office stored AWS keys with your registrar, or how to check your AWS account for activity you didn't authorize? Call us at +1 (925) 248-3463.</p>
+  </div>
+  <div class="article-sources">
+    Sources: <a href="https://easydns.com/blog/2026/11/26/urgent-rotate-aws-keys-stored-in-easydns-cp-immediately/" target="_blank" rel="noopener">easyDNS: URGENT: Rotate AWS Keys Stored in easyDNS CP Immediately, Nov. 26, 2026</a> &middot; <a href="https://easydns.com/blog/2026/11/27/easydns-data-breach/" target="_blank" rel="noopener">easyDNS: Data Breach, Nov. 27, 2026 (updated Nov. 30)</a> &middot; <a href="https://thehackernews.com/2026/11/easydns-breach-exposes-customer-aws.html" target="_blank" rel="noopener">The Hacker News: easyDNS Breach Exposes Customer AWS Keys and Mail Password Hashes, with Key Misuse Reported, Nov. 30, 2026</a>
+  </div>
+  <a href="/#briefing" class="btn btn-ghost btn-sm back-link">← All Briefings</a>
+</article>
+
+</body>
+</html>

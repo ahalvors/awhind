@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A critical flaw in WP Rocket lets an attacker with no login drop their own code onto a WordPress site. It only bites when one of two optional speed settings is turned on, but attacks went automated within a day. The fix has been out since Nov. 19. Here&#039;s how to update, what to switch off if you can&#039;t, and where to look for trouble.">
+<title>Attackers are breaking into WordPress sites through the WP Rocket speed plugin. If your website uses it, update to 3.24.2 today and check for planted files — AWHIND Daily Briefing</title>
+<link rel="canonical" href="https://awhind.com/briefing/2026-12-01/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='16' fill='%230B0F17'/%3E%3Ccircle cx='50' cy='50' r='16' fill='%23DD4E1E'/%3E%3C/svg%3E">
+
+<!-- Open Graph -->
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://awhind.com/briefing/2026-12-01/">
+<meta property="og:title" content="Attackers are breaking into WordPress sites through the WP Rocket speed plugin. If your website uses it, update to 3.24.2 today and check for planted files">
+<meta property="og:description" content="A critical flaw in WP Rocket lets an attacker with no login drop their own code onto a WordPress site. It only bites when one of two optional speed settings is turned on, but attacks went automated within a day. The fix has been out since Nov. 19. Here&#039;s how to update, what to switch off if you can&#039;t, and where to look for trouble.">
+<meta property="og:site_name" content="AWHIND">
+
+<!-- Twitter Card -->
+<meta name="twitter:title" content="Attackers are breaking into WordPress sites through the WP Rocket speed plugin. If your website uses it, update to 3.24.2 today and check for planted files">
+<meta name="twitter:description" content="A critical flaw in WP Rocket lets an attacker with no login drop their own code onto a WordPress site. It only bites when one of two optional speed settings is turned on, but attacks went automated within a day. The fix has been out since Nov. 19. Here&#039;s how to update, what to switch off if you can&#039;t, and where to look for trouble.">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Attackers are breaking into WordPress sites through the WP Rocket speed plugin. If your website uses it, update to 3.24.2 today and check for planted files",
+  "description": "A critical flaw in WP Rocket lets an attacker with no login drop their own code onto a WordPress site. It only bites when one of two optional speed settings is turned on, but attacks went automated within a day. The fix has been out since Nov. 19. Here's how to update, what to switch off if you can't, and where to look for trouble.",
+  "datePublished": "2026-12-01",
+  "url": "https://awhind.com/briefing/2026-12-01/",
+  "author": {
+    "@type": "Organization",
+    "name": "AWHIND",
+    "url": "https://awhind.com",
+    "telephone": "+19252483463"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "AWHIND",
+    "url": "https://awhind.com",
+    "telephone": "+19252483463"
+  }
+}
+</script>
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+
+  :root{
+    --bg:#F1F2ED;
+    --bg-elevated:#FFFFFF;
+    --bg-sunken:#E7E8E1;
+    --text:#0B0F17;
+    --text-secondary:#566072;
+    --text-tertiary:#848d9b;
+    --line:#D9DAD2;
+    --line-strong:#c2c4ba;
+    --accent:#DD4E1E;
+    --accent-contrast:#FFFFFF;
+    --shadow: 0 1px 2px rgba(11,15,23,.04), 0 8px 24px rgba(11,15,23,.06);
+    --serif: 'Newsreader', Georgia, 'Times New Roman', serif;
+    --sans: 'IBM Plex Sans', -apple-system, 'Segoe UI', Roboto, sans-serif;
+    --mono: 'IBM Plex Mono', 'SF Mono', Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#0A0D14;
+      --bg-elevated:#12161F;
+      --bg-sunken:#080A10;
+      --text:#EEF0F4;
+      --text-secondary:#9AA3B4;
+      --text-tertiary:#6d7688;
+      --line:#232838;
+      --line-strong:#323951;
+      --accent:#FF7A47;
+      --accent-contrast:#0A0D14;
+      --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 28px rgba(0,0,0,.4);
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#0A0D14;
+    --bg-elevated:#12161F;
+    --bg-sunken:#080A10;
+    --text:#EEF0F4;
+    --text-secondary:#9AA3B4;
+    --text-tertiary:#6d7688;
+    --line:#232838;
+    --line-strong:#323951;
+    --accent:#FF7A47;
+    --accent-contrast:#0A0D14;
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 28px rgba(0,0,0,.4);
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0; background:var(--bg); color:var(--text);
+    font-family:var(--sans); font-size:16px; line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;}
+  h1,h2{font-family:var(--serif); font-weight:500; margin:0; text-wrap:balance; letter-spacing:-0.01em;}
+  .mono{font-family:var(--mono);}
+  .wrap{max-width:1120px; margin:0 auto; padding:0 28px;}
+  .btn{
+    display:inline-flex; align-items:center; gap:8px; font-family:var(--mono); font-size:13px;
+    letter-spacing:.04em; text-transform:uppercase; padding:12px 20px; border-radius:2px;
+    text-decoration:none; cursor:pointer; border:1px solid transparent;
+  }
+  .btn-ghost{border-color:var(--line-strong); color:var(--text);}
+  .btn-ghost:hover{border-color:var(--accent); color:var(--accent);}
+  .btn-sm{padding:8px 14px; font-size:11px;}
+
+  nav.wrap{display:flex; align-items:center; justify-content:space-between; padding-top:18px; padding-bottom:18px;}
+  .brand{font-family:var(--serif); font-weight:600; font-size:21px; letter-spacing:-.01em; text-decoration:none; color:var(--text); display:flex; align-items:center; gap:9px;}
+  .brand .mark{width:9px;height:9px;background:var(--accent);display:inline-block;}
+
+  article{max-width:720px; margin:44px auto; padding:0 28px;}
+  .meta{font-family:var(--mono); font-size:11.5px; color:var(--text-tertiary); letter-spacing:.03em; margin-bottom:16px;}
+  article h1{font-size:32px; line-height:1.15;}
+  .dek{font-size:16px; color:var(--text-secondary); margin-top:14px; font-family:var(--serif); font-style:italic;}
+  .article-body{margin-top:28px; font-size:15.5px; color:var(--text); max-width:60ch;}
+  .article-body p{margin:0 0 18px;}
+  .article-body strong{font-weight:600;}
+  .article-body .stat-inline{font-family:var(--mono); color:var(--accent); font-weight:600;}
+  .article-body pre{font-family:var(--mono); font-size:13px; line-height:1.45; background:var(--bg-sunken); border:1px solid var(--line); padding:14px 16px; overflow-x:auto; margin:0 0 18px; white-space:pre;}
+  .article-body pre code{font-family:inherit; font-size:inherit;}
+  .article-sources{margin-top:32px; padding-top:20px; border-top:1px solid var(--line); font-size:12px; color:var(--text-tertiary);}
+  .article-sources a{color:var(--text-secondary); text-decoration:underline; text-decoration-color:var(--line-strong);}
+  .back-link{margin-top:32px; display:inline-block;}
+</style>
+<meta property="og:image" content="https://awhind.com/images/og/briefing/2026-12-01.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Preview card: Attackers are breaking into WordPress sites through the WP Rocket speed plugin. If your website uses it, update to 3.24.2 today and check for planted files">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@awhxtech">
+<meta name="twitter:image" content="https://awhind.com/images/og/briefing/2026-12-01.png">
+<meta name="twitter:image:alt" content="Preview card: Attackers are breaking into WordPress sites through the WP Rocket speed plugin. If your website uses it, update to 3.24.2 today and check for planted files">
+</head>
+<body>
+
+<nav class="wrap">
+  <a href="/" class="brand"><span class="mark"></span>AWHIND</a>
+  <div>
+    <a href="/#briefing" class="btn btn-ghost btn-sm">← All Briefings</a>
+  </div>
+</nav>
+
+<article>
+  <div class="meta">Dec 1, 2026 &middot; Advisory &middot; 3 min read</div>
+  <h1>Attackers are breaking into WordPress sites through the WP Rocket speed plugin. If your website uses it, update to 3.24.2 today and check for planted files</h1>
+  <div class="dek">A critical flaw in WP Rocket lets an attacker with no login drop their own code onto a WordPress site. It only bites when one of two optional speed settings is turned on, but attacks went automated within a day. The fix has been out since Nov. 19. Here's how to update, what to switch off if you can't, and where to look for trouble.</div>
+  <div class="article-body">
+    <p>WP Rocket is a paid plugin that makes WordPress websites load faster. It's popular with the web designers and agencies who build small-business sites, so there's a fair chance it's on yours even if you've never heard of it. Right now attackers are using a flaw in it to take over websites.</p>
+    <p><strong>What happened.</strong> WP Rocket's maker published a <a href="https://wp-rocket.me/docs/wp-rocket-security-advisory-and-mitigation-steps-for-cve-2026-125812/" target="_blank" rel="noopener">security advisory</a> for CVE-2026-125812. Under the right conditions, it says, "an attacker can execute arbitrary code on the affected website without authentication." In plain English: someone with no username or password can make your website run their code. WordPress security firm <a href="https://patchstack.com/articles/critical-wp-rocket-rce-cve-2026-125812-under-active-attack/" target="_blank" rel="noopener">Patchstack</a> rates it Critical, CVSS 9.8, and explains how: the plugin's page-measuring script reports back to the site, and the site "does not validate them strictly enough." A crafted report makes the site download a file from the attacker's server and save it as a PHP file, which then runs.</p>
+    <p><strong>It's already being exploited.</strong> Patchstack saw the first attempt on Nov. 25, and says "within a day the activity had turned into automated campaigns, with tens of thousands of blocked attempts on November 26 alone." <a href="https://www.securityweek.com/critical-wordpress-wp-rocket-vulnerability-exploited-days-after-patching/" target="_blank" rel="noopener">SecurityWeek</a> notes that started just six days after the fix shipped.</p>
+    <p><strong>Who's affected.</strong> Per WP Rocket, sites running versions <strong>3.15 through 3.24.1</strong> with at least one of these two settings turned on:<br>- <strong>LazyLoad for CSS background images</strong><br>- <strong>Self-host Google Fonts</strong> (Patchstack calls it Host Fonts Locally)</p>
+    <p>Both are off by default. Patchstack's point is that "both are common on performance-tuned sites," which describes a lot of sites a designer set up to score well on speed tests. The fix is <strong>WP Rocket 3.24.2</strong>, released Nov. 19. <a href="https://thehackernews.com/2026/12/hackers-target-critical-wp-rocket-flaw.html" target="_blank" rel="noopener">The Hacker News</a> cites WP Rocket's own figure of more than 5.5 million sites using the plugin.</p>
+    <p><strong>Why it matters if you're a small business.</strong> Your website is your storefront, and often your contact form, booking page and email sign-up too. If an attacker can run code on it, they can plant spam pages, redirect visitors to scams, steal form submissions, or use your site to attack others. And there's a catch: Patchstack says "the update stops new attacks, but it does not remove files an attacker already planted." Updating is step one, not the whole job.</p>
+    <p><strong>Action items for today.</strong><br>1. <strong>Find out if you have it.</strong> Log in to WordPress, go to Plugins, and look for WP Rocket and its version. If your web host gives you command-line access with WP-CLI, this shows the version:</p>
+    <pre><code>wp plugin get wp-rocket --field=version</code></pre>
+    <p>2. <strong>Update to 3.24.2 or later.</strong> WP Rocket says to go to Plugins, find WP Rocket, select Update now, and confirm the version is 3.24.2 or later. Because it's a paid plugin, updates need an active license.<br>3. <strong>If you can't update yet, switch off the two settings.</strong> WP Rocket's steps: open WP Rocket > Page Optimization > Image & Media (the Media tab on versions before 3.24), turn off LazyLoad for CSS background images and Self-host Google Fonts, and save. Keep them off until you're on 3.24.2. If your license expired, do this first and sort out the renewal after.<br>4. <strong>Look for files that shouldn't be there.</strong> Patchstack says to check for unexpected PHP files in `wp-content/wp-rocket-config/`, `wp-content/uploads/` or directly in `wp-content/`, for example `wp-media-*.php`. From your site's main folder, this lists files with that name pattern and any PHP files in the uploads folder:</p>
+    <pre><code>find wp-content -name "wp-media-*.php"; find wp-content/uploads -name "*.php"</code></pre>
+    <p>Anything that turns up needs a closer look by whoever manages your site. Don't just delete it and move on.<br>5. <strong>Ask your web designer or host in writing.</strong> If someone else runs your site, ask: Is WP Rocket installed? Is it on 3.24.2? Were either of those two settings on before the update? If yes, have they checked for signs of compromise? WP Rocket itself says that if either setting was on while a vulnerable version ran, your host or security team should check.<br>6. <strong>If you find something, treat the site as compromised.</strong> Our own advice: restore from a clean backup taken before Nov. 25 if you have one, change the WordPress admin, hosting and database passwords, and review the WordPress user list for accounts you didn't create.</p>
+    <p>Not sure what plugins are running on your website, or who's keeping them updated? Call us at +1 (925) 248-3463.</p>
+  </div>
+  <div class="article-sources">
+    Sources: <a href="https://wp-rocket.me/docs/wp-rocket-security-advisory-and-mitigation-steps-for-cve-2026-125812/" target="_blank" rel="noopener">WP Rocket: Security advisory and mitigation steps for CVE-2026-125812</a> &middot; <a href="https://patchstack.com/articles/critical-wp-rocket-rce-cve-2026-125812-under-active-attack/" target="_blank" rel="noopener">Patchstack: Critical WP Rocket RCE (CVE-2026-125812) Under Active Attack, Nov. 27, 2026</a> &middot; <a href="https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-wordpress-wp-rocket-flaw-to-breach-sites/" target="_blank" rel="noopener">BleepingComputer: Hackers exploit critical WordPress WP Rocket flaw to breach sites, Nov. 30, 2026</a> &middot; <a href="https://www.securityweek.com/critical-wordpress-wp-rocket-vulnerability-exploited-days-after-patching/" target="_blank" rel="noopener">SecurityWeek: Critical WordPress WP Rocket Vulnerability Exploited Days After Patching, Dec. 1, 2026</a> &middot; <a href="https://thehackernews.com/2026/12/hackers-target-critical-wp-rocket-flaw.html" target="_blank" rel="noopener">The Hacker News: Hackers Target Critical WP Rocket Flaw Allowing Unauthenticated Remote Code Execution, Dec. 1, 2026</a>
+  </div>
+  <a href="/#briefing" class="btn btn-ghost btn-sm back-link">← All Briefings</a>
+</article>
+
+</body>
+</html>

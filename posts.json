@@ -1,5 +1,48 @@
 [
   {
+    "date": "2026-12-01",
+    "tag": "Advisory",
+    "read": "3 min",
+    "title": "Attackers are breaking into WordPress sites through the WP Rocket speed plugin. If your website uses it, update to 3.24.2 today and check for planted files",
+    "dek": "A critical flaw in WP Rocket lets an attacker with no login drop their own code onto a WordPress site. It only bites when one of two optional speed settings is turned on, but attacks went automated within a day. The fix has been out since Nov. 19. Here's how to update, what to switch off if you can't, and where to look for trouble.",
+    "body": [
+      "WP Rocket is a paid plugin that makes WordPress websites load faster. It's popular with the web designers and agencies who build small-business sites, so there's a fair chance it's on yours even if you've never heard of it. Right now attackers are using a flaw in it to take over websites.",
+      "<strong>What happened.</strong> WP Rocket's maker published a <a href=\"https://wp-rocket.me/docs/wp-rocket-security-advisory-and-mitigation-steps-for-cve-2026-125812/\" target=\"_blank\" rel=\"noopener\">security advisory</a> for CVE-2026-125812. Under the right conditions, it says, \"an attacker can execute arbitrary code on the affected website without authentication.\" In plain English: someone with no username or password can make your website run their code. WordPress security firm <a href=\"https://patchstack.com/articles/critical-wp-rocket-rce-cve-2026-125812-under-active-attack/\" target=\"_blank\" rel=\"noopener\">Patchstack</a> rates it Critical, CVSS 9.8, and explains how: the plugin's page-measuring script reports back to the site, and the site \"does not validate them strictly enough.\" A crafted report makes the site download a file from the attacker's server and save it as a PHP file, which then runs.",
+      "<strong>It's already being exploited.</strong> Patchstack saw the first attempt on Nov. 25, and says \"within a day the activity had turned into automated campaigns, with tens of thousands of blocked attempts on November 26 alone.\" <a href=\"https://www.securityweek.com/critical-wordpress-wp-rocket-vulnerability-exploited-days-after-patching/\" target=\"_blank\" rel=\"noopener\">SecurityWeek</a> notes that started just six days after the fix shipped.",
+      "<strong>Who's affected.</strong> Per WP Rocket, sites running versions <strong>3.15 through 3.24.1</strong> with at least one of these two settings turned on:<br>- <strong>LazyLoad for CSS background images</strong><br>- <strong>Self-host Google Fonts</strong> (Patchstack calls it Host Fonts Locally)",
+      "Both are off by default. Patchstack's point is that \"both are common on performance-tuned sites,\" which describes a lot of sites a designer set up to score well on speed tests. The fix is <strong>WP Rocket 3.24.2</strong>, released Nov. 19. <a href=\"https://thehackernews.com/2026/12/hackers-target-critical-wp-rocket-flaw.html\" target=\"_blank\" rel=\"noopener\">The Hacker News</a> cites WP Rocket's own figure of more than 5.5 million sites using the plugin.",
+      "<strong>Why it matters if you're a small business.</strong> Your website is your storefront, and often your contact form, booking page and email sign-up too. If an attacker can run code on it, they can plant spam pages, redirect visitors to scams, steal form submissions, or use your site to attack others. And there's a catch: Patchstack says \"the update stops new attacks, but it does not remove files an attacker already planted.\" Updating is step one, not the whole job.",
+      "<strong>Action items for today.</strong><br>1. <strong>Find out if you have it.</strong> Log in to WordPress, go to Plugins, and look for WP Rocket and its version. If your web host gives you command-line access with WP-CLI, this shows the version:",
+      "<pre><code>wp plugin get wp-rocket --field=version</code></pre>",
+      "2. <strong>Update to 3.24.2 or later.</strong> WP Rocket says to go to Plugins, find WP Rocket, select Update now, and confirm the version is 3.24.2 or later. Because it's a paid plugin, updates need an active license.<br>3. <strong>If you can't update yet, switch off the two settings.</strong> WP Rocket's steps: open WP Rocket > Page Optimization > Image & Media (the Media tab on versions before 3.24), turn off LazyLoad for CSS background images and Self-host Google Fonts, and save. Keep them off until you're on 3.24.2. If your license expired, do this first and sort out the renewal after.<br>4. <strong>Look for files that shouldn't be there.</strong> Patchstack says to check for unexpected PHP files in `wp-content/wp-rocket-config/`, `wp-content/uploads/` or directly in `wp-content/`, for example `wp-media-*.php`. From your site's main folder, this lists files with that name pattern and any PHP files in the uploads folder:",
+      "<pre><code>find wp-content -name \"wp-media-*.php\"; find wp-content/uploads -name \"*.php\"</code></pre>",
+      "Anything that turns up needs a closer look by whoever manages your site. Don't just delete it and move on.<br>5. <strong>Ask your web designer or host in writing.</strong> If someone else runs your site, ask: Is WP Rocket installed? Is it on 3.24.2? Were either of those two settings on before the update? If yes, have they checked for signs of compromise? WP Rocket itself says that if either setting was on while a vulnerable version ran, your host or security team should check.<br>6. <strong>If you find something, treat the site as compromised.</strong> Our own advice: restore from a clean backup taken before Nov. 25 if you have one, change the WordPress admin, hosting and database passwords, and review the WordPress user list for accounts you didn't create.",
+      "Not sure what plugins are running on your website, or who's keeping them updated? Call us at +1 (925) 248-3463."
+    ],
+    "sources": [
+      [
+        "WP Rocket: Security advisory and mitigation steps for CVE-2026-125812",
+        "https://wp-rocket.me/docs/wp-rocket-security-advisory-and-mitigation-steps-for-cve-2026-125812/"
+      ],
+      [
+        "Patchstack: Critical WP Rocket RCE (CVE-2026-125812) Under Active Attack, Nov. 27, 2026",
+        "https://patchstack.com/articles/critical-wp-rocket-rce-cve-2026-125812-under-active-attack/"
+      ],
+      [
+        "BleepingComputer: Hackers exploit critical WordPress WP Rocket flaw to breach sites, Nov. 30, 2026",
+        "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-wordpress-wp-rocket-flaw-to-breach-sites/"
+      ],
+      [
+        "SecurityWeek: Critical WordPress WP Rocket Vulnerability Exploited Days After Patching, Dec. 1, 2026",
+        "https://www.securityweek.com/critical-wordpress-wp-rocket-vulnerability-exploited-days-after-patching/"
+      ],
+      [
+        "The Hacker News: Hackers Target Critical WP Rocket Flaw Allowing Unauthenticated Remote Code Execution, Dec. 1, 2026",
+        "https://thehackernews.com/2026/12/hackers-target-critical-wp-rocket-flaw.html"
+      ]
+    ]
+  },
+  {
     "date": "2026-11-30",
     "slug": "2026-11-30-easydns",
     "tag": "Advisory",

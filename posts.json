@@ -1,5 +1,51 @@
 [
   {
+    "date": "2026-12-02",
+    "tag": "Advisory",
+    "read": "3 min",
+    "title": "Attackers are using a flaw in Rejetto HFS, a free file-sharing server, to take full control. If anyone in your office runs it, update or shut it off today",
+    "dek": "CISA added a critical Rejetto HFS flaw to its list of bugs being used in real attacks. An attacker with no login can forge an admin session and run code on the server. One group used hacked HFS servers as stepping stones to attack firewall management servers. The fix has been out since July. Here's how to find it and what to do.",
+    "body": [
+      "Rejetto HFS (HTTP File Server) is a free program that turns a computer into a little web server for sharing files. It's the kind of tool someone in a small office downloads to send big files to a client or share a folder with a contractor, then forgets is running. Right now attackers are using a flaw in it to take over those computers.",
+      "<strong>What happened.</strong> On Nov. 30, CISA <a href=\"https://www.cisa.gov/news-events/alerts/2026/11/30/cisa-adds-two-known-exploited-vulnerabilities-catalog\" target=\"_blank\" rel=\"noopener\">added CVE-2026-61500</a> to its Known Exploited Vulnerabilities catalog, its list of flaws with evidence of active attacks. Per <a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-61500\" target=\"_blank\" rel=\"noopener\">NIST's description</a>, HFS 3.0.0 through 3.2.0 builds the key that signs login cookies from a weak random-number generator, and leaks values from that same generator to anyone who tries to log in. An attacker can collect a few login responses, work out the key, and forge an administrator cookie, \"leading to full administrative access and remote code execution.\" In plain English: no password needed, and they end up running their own code on your computer. VulnCheck rates it Critical, 9.3.",
+      "<strong>How it's being used.</strong> <a href=\"https://www.bleepingcomputer.com/news/security/cisa-orders-feds-to-patch-critical-hfs-flaw-exploited-in-attacks-by-thursday/\" target=\"_blank\" rel=\"noopener\">BleepingComputer</a> reports that VulnCheck saw attackers probing for vulnerable HFS servers in early October, and that GreyNoise found a group it tracks as GT13 using hacked HFS servers as relays in attacks that compromised two dozen Check Point Security management servers across 22 organizations between Oct. 17 and Nov. 2. <a href=\"https://thehackernews.com/2026/12/hackers-exploit-rejetto-hfs-to-target.html\" target=\"_blank\" rel=\"noopener\">The Hacker News</a> adds that GreyNoise saw the group using AI-driven attack tools. Shadowserver tracks over 900 HFS servers exposed online, 121 of them in the U.S.",
+      "<strong>Why it matters if you're a small business.</strong> A forgotten file-sharing program on an office PC is an open door. Once someone controls it, they control that computer, everything it can reach on your network, and anything you shared through it. And as GT13 showed, your machine can become the launch point for attacks on other companies.",
+      "<strong>The fix.</strong> HFS <a href=\"https://github.com/rejetto/hfs/releases/tag/v3.2.1\" target=\"_blank\" rel=\"noopener\">3.2.1</a>, released July 13, fixed this, and its notes warn that \"multiple security vulnerabilities have been found in all previous versions.\" The newest release on the <a href=\"https://github.com/rejetto/hfs/releases\" target=\"_blank\" rel=\"noopener\">HFS releases page</a> is 3.4.2 from Nov. 24, labeled an \"Important security update.\" If you keep HFS, go to the newest version.",
+      "<strong>Action items for today.</strong><br>1. <strong>Find out if it's running.</strong> On each Windows PC, this PowerShell command shows any running HFS program and where it lives:",
+      "<pre><code>Get-Process hfs -ErrorAction SilentlyContinue | Select-Object Id, Path</code></pre>",
+      "If it returns anything, this shows which network ports it's listening on:",
+      "<pre><code>Get-NetTCPConnection -State Listen -OwningProcess (Get-Process hfs).Id</code></pre>",
+      "2. <strong>If nobody needs it, shut it down and remove it.</strong> That's the safest fix. Stop the program, delete its folder, and remove any startup shortcut or scheduled task that launches it.<br>3. <strong>If you need it, update to the newest release.</strong> Download only from the official <a href=\"https://github.com/rejetto/hfs/releases\" target=\"_blank\" rel=\"noopener\">HFS releases page</a>. Anything from 3.0.0 through 3.2.0 is vulnerable.<br>4. <strong>Take it off the open internet.</strong> Close any router port-forward pointing at that PC. If outsiders need files, a business file-sharing service with sign-in and MFA is a better fit than a server on someone's desk.<br>5. <strong>Ask your IT provider in writing.</strong> Is HFS on any of our computers or servers? What version? Was it reachable from the internet before it was updated?<br>6. <strong>If it was exposed and out of date, treat that PC as compromised.</strong> Our own advice: disconnect it from the network, change the passwords used on it, check for accounts and programs you didn't add, and have it cleaned or rebuilt before it goes back on the network.",
+      "Not sure what's quietly running on your office computers? Call us at +1 (925) 248-3463."
+    ],
+    "sources": [
+      [
+        "CISA: CISA Adds Two Known Exploited Vulnerabilities to Catalog, Nov. 30, 2026",
+        "https://www.cisa.gov/news-events/alerts/2026/11/30/cisa-adds-two-known-exploited-vulnerabilities-catalog"
+      ],
+      [
+        "NIST NVD: CVE-2026-61500",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-61500"
+      ],
+      [
+        "BleepingComputer: CISA orders federal agencies to patch HFS servers by Thursday, Dec. 1, 2026",
+        "https://www.bleepingcomputer.com/news/security/cisa-orders-feds-to-patch-critical-hfs-flaw-exploited-in-attacks-by-thursday/"
+      ],
+      [
+        "The Hacker News: Hackers Exploit Rejetto HFS to Target Check Point Servers as CISA Flags Two Flaws, Dec. 1, 2026",
+        "https://thehackernews.com/2026/12/hackers-exploit-rejetto-hfs-to-target.html"
+      ],
+      [
+        "Rejetto HFS 3.2.1 release notes, July 13, 2026",
+        "https://github.com/rejetto/hfs/releases/tag/v3.2.1"
+      ],
+      [
+        "Rejetto HFS releases",
+        "https://github.com/rejetto/hfs/releases"
+      ]
+    ]
+  },
+  {
     "date": "2026-12-01",
     "tag": "Advisory",
     "read": "3 min",

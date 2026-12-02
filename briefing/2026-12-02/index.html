@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="CISA added a critical Rejetto HFS flaw to its list of bugs being used in real attacks. An attacker with no login can forge an admin session and run code on the server. One group used hacked HFS servers as stepping stones to attack firewall management servers. The fix has been out since July. Here&#039;s how to find it and what to do.">
+<title>Attackers are using a flaw in Rejetto HFS, a free file-sharing server, to take full control. If anyone in your office runs it, update or shut it off today — AWHIND Daily Briefing</title>
+<link rel="canonical" href="https://awhind.com/briefing/2026-12-02/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='16' fill='%230B0F17'/%3E%3Ccircle cx='50' cy='50' r='16' fill='%23DD4E1E'/%3E%3C/svg%3E">
+
+<!-- Open Graph -->
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://awhind.com/briefing/2026-12-02/">
+<meta property="og:title" content="Attackers are using a flaw in Rejetto HFS, a free file-sharing server, to take full control. If anyone in your office runs it, update or shut it off today">
+<meta property="og:description" content="CISA added a critical Rejetto HFS flaw to its list of bugs being used in real attacks. An attacker with no login can forge an admin session and run code on the server. One group used hacked HFS servers as stepping stones to attack firewall management servers. The fix has been out since July. Here&#039;s how to find it and what to do.">
+<meta property="og:site_name" content="AWHIND">
+
+<!-- Twitter Card -->
+<meta name="twitter:title" content="Attackers are using a flaw in Rejetto HFS, a free file-sharing server, to take full control. If anyone in your office runs it, update or shut it off today">
+<meta name="twitter:description" content="CISA added a critical Rejetto HFS flaw to its list of bugs being used in real attacks. An attacker with no login can forge an admin session and run code on the server. One group used hacked HFS servers as stepping stones to attack firewall management servers. The fix has been out since July. Here&#039;s how to find it and what to do.">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Attackers are using a flaw in Rejetto HFS, a free file-sharing server, to take full control. If anyone in your office runs it, update or shut it off today",
+  "description": "CISA added a critical Rejetto HFS flaw to its list of bugs being used in real attacks. An attacker with no login can forge an admin session and run code on the server. One group used hacked HFS servers as stepping stones to attack firewall management servers. The fix has been out since July. Here's how to find it and what to do.",
+  "datePublished": "2026-12-02",
+  "url": "https://awhind.com/briefing/2026-12-02/",
+  "author": {
+    "@type": "Organization",
+    "name": "AWHIND",
+    "url": "https://awhind.com",
+    "telephone": "+19252483463"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "AWHIND",
+    "url": "https://awhind.com",
+    "telephone": "+19252483463"
+  }
+}
+</script>
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+
+  :root{
+    --bg:#F1F2ED;
+    --bg-elevated:#FFFFFF;
+    --bg-sunken:#E7E8E1;
+    --text:#0B0F17;
+    --text-secondary:#566072;
+    --text-tertiary:#848d9b;
+    --line:#D9DAD2;
+    --line-strong:#c2c4ba;
+    --accent:#DD4E1E;
+    --accent-contrast:#FFFFFF;
+    --shadow: 0 1px 2px rgba(11,15,23,.04), 0 8px 24px rgba(11,15,23,.06);
+    --serif: 'Newsreader', Georgia, 'Times New Roman', serif;
+    --sans: 'IBM Plex Sans', -apple-system, 'Segoe UI', Roboto, sans-serif;
+    --mono: 'IBM Plex Mono', 'SF Mono', Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#0A0D14;
+      --bg-elevated:#12161F;
+      --bg-sunken:#080A10;
+      --text:#EEF0F4;
+      --text-secondary:#9AA3B4;
+      --text-tertiary:#6d7688;
+      --line:#232838;
+      --line-strong:#323951;
+      --accent:#FF7A47;
+      --accent-contrast:#0A0D14;
+      --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 28px rgba(0,0,0,.4);
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#0A0D14;
+    --bg-elevated:#12161F;
+    --bg-sunken:#080A10;
+    --text:#EEF0F4;
+    --text-secondary:#9AA3B4;
+    --text-tertiary:#6d7688;
+    --line:#232838;
+    --line-strong:#323951;
+    --accent:#FF7A47;
+    --accent-contrast:#0A0D14;
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 28px rgba(0,0,0,.4);
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0; background:var(--bg); color:var(--text);
+    font-family:var(--sans); font-size:16px; line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;}
+  h1,h2{font-family:var(--serif); font-weight:500; margin:0; text-wrap:balance; letter-spacing:-0.01em;}
+  .mono{font-family:var(--mono);}
+  .wrap{max-width:1120px; margin:0 auto; padding:0 28px;}
+  .btn{
+    display:inline-flex; align-items:center; gap:8px; font-family:var(--mono); font-size:13px;
+    letter-spacing:.04em; text-transform:uppercase; padding:12px 20px; border-radius:2px;
+    text-decoration:none; cursor:pointer; border:1px solid transparent;
+  }
+  .btn-ghost{border-color:var(--line-strong); color:var(--text);}
+  .btn-ghost:hover{border-color:var(--accent); color:var(--accent);}
+  .btn-sm{padding:8px 14px; font-size:11px;}
+
+  nav.wrap{display:flex; align-items:center; justify-content:space-between; padding-top:18px; padding-bottom:18px;}
+  .brand{font-family:var(--serif); font-weight:600; font-size:21px; letter-spacing:-.01em; text-decoration:none; color:var(--text); display:flex; align-items:center; gap:9px;}
+  .brand .mark{width:9px;height:9px;background:var(--accent);display:inline-block;}
+
+  article{max-width:720px; margin:44px auto; padding:0 28px;}
+  .meta{font-family:var(--mono); font-size:11.5px; color:var(--text-tertiary); letter-spacing:.03em; margin-bottom:16px;}
+  article h1{font-size:32px; line-height:1.15;}
+  .dek{font-size:16px; color:var(--text-secondary); margin-top:14px; font-family:var(--serif); font-style:italic;}
+  .article-body{margin-top:28px; font-size:15.5px; color:var(--text); max-width:60ch;}
+  .article-body p{margin:0 0 18px;}
+  .article-body strong{font-weight:600;}
+  .article-body .stat-inline{font-family:var(--mono); color:var(--accent); font-weight:600;}
+  .article-body pre{font-family:var(--mono); font-size:13px; line-height:1.45; background:var(--bg-sunken); border:1px solid var(--line); padding:14px 16px; overflow-x:auto; margin:0 0 18px; white-space:pre;}
+  .article-body pre code{font-family:inherit; font-size:inherit;}
+  .article-sources{margin-top:32px; padding-top:20px; border-top:1px solid var(--line); font-size:12px; color:var(--text-tertiary);}
+  .article-sources a{color:var(--text-secondary); text-decoration:underline; text-decoration-color:var(--line-strong);}
+  .back-link{margin-top:32px; display:inline-block;}
+</style>
+<meta property="og:image" content="https://awhind.com/images/og/briefing/2026-12-02.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Preview card: Attackers are using a flaw in Rejetto HFS, a free file-sharing server, to take full control. If anyone in your office runs it, update or shut it off today">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@awhxtech">
+<meta name="twitter:image" content="https://awhind.com/images/og/briefing/2026-12-02.png">
+<meta name="twitter:image:alt" content="Preview card: Attackers are using a flaw in Rejetto HFS, a free file-sharing server, to take full control. If anyone in your office runs it, update or shut it off today">
+</head>
+<body>
+
+<nav class="wrap">
+  <a href="/" class="brand"><span class="mark"></span>AWHIND</a>
+  <div>
+    <a href="/#briefing" class="btn btn-ghost btn-sm">← All Briefings</a>
+  </div>
+</nav>
+
+<article>
+  <div class="meta">Dec 2, 2026 &middot; Advisory &middot; 3 min read</div>
+  <h1>Attackers are using a flaw in Rejetto HFS, a free file-sharing server, to take full control. If anyone in your office runs it, update or shut it off today</h1>
+  <div class="dek">CISA added a critical Rejetto HFS flaw to its list of bugs being used in real attacks. An attacker with no login can forge an admin session and run code on the server. One group used hacked HFS servers as stepping stones to attack firewall management servers. The fix has been out since July. Here's how to find it and what to do.</div>
+  <div class="article-body">
+    <p>Rejetto HFS (HTTP File Server) is a free program that turns a computer into a little web server for sharing files. It's the kind of tool someone in a small office downloads to send big files to a client or share a folder with a contractor, then forgets is running. Right now attackers are using a flaw in it to take over those computers.</p>
+    <p><strong>What happened.</strong> On Nov. 30, CISA <a href="https://www.cisa.gov/news-events/alerts/2026/11/30/cisa-adds-two-known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener">added CVE-2026-61500</a> to its Known Exploited Vulnerabilities catalog, its list of flaws with evidence of active attacks. Per <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-61500" target="_blank" rel="noopener">NIST's description</a>, HFS 3.0.0 through 3.2.0 builds the key that signs login cookies from a weak random-number generator, and leaks values from that same generator to anyone who tries to log in. An attacker can collect a few login responses, work out the key, and forge an administrator cookie, "leading to full administrative access and remote code execution." In plain English: no password needed, and they end up running their own code on your computer. VulnCheck rates it Critical, 9.3.</p>
+    <p><strong>How it's being used.</strong> <a href="https://www.bleepingcomputer.com/news/security/cisa-orders-feds-to-patch-critical-hfs-flaw-exploited-in-attacks-by-thursday/" target="_blank" rel="noopener">BleepingComputer</a> reports that VulnCheck saw attackers probing for vulnerable HFS servers in early October, and that GreyNoise found a group it tracks as GT13 using hacked HFS servers as relays in attacks that compromised two dozen Check Point Security management servers across 22 organizations between Oct. 17 and Nov. 2. <a href="https://thehackernews.com/2026/12/hackers-exploit-rejetto-hfs-to-target.html" target="_blank" rel="noopener">The Hacker News</a> adds that GreyNoise saw the group using AI-driven attack tools. Shadowserver tracks over 900 HFS servers exposed online, 121 of them in the U.S.</p>
+    <p><strong>Why it matters if you're a small business.</strong> A forgotten file-sharing program on an office PC is an open door. Once someone controls it, they control that computer, everything it can reach on your network, and anything you shared through it. And as GT13 showed, your machine can become the launch point for attacks on other companies.</p>
+    <p><strong>The fix.</strong> HFS <a href="https://github.com/rejetto/hfs/releases/tag/v3.2.1" target="_blank" rel="noopener">3.2.1</a>, released July 13, fixed this, and its notes warn that "multiple security vulnerabilities have been found in all previous versions." The newest release on the <a href="https://github.com/rejetto/hfs/releases" target="_blank" rel="noopener">HFS releases page</a> is 3.4.2 from Nov. 24, labeled an "Important security update." If you keep HFS, go to the newest version.</p>
+    <p><strong>Action items for today.</strong><br>1. <strong>Find out if it's running.</strong> On each Windows PC, this PowerShell command shows any running HFS program and where it lives:</p>
+    <pre><code>Get-Process hfs -ErrorAction SilentlyContinue | Select-Object Id, Path</code></pre>
+    <p>If it returns anything, this shows which network ports it's listening on:</p>
+    <pre><code>Get-NetTCPConnection -State Listen -OwningProcess (Get-Process hfs).Id</code></pre>
+    <p>2. <strong>If nobody needs it, shut it down and remove it.</strong> That's the safest fix. Stop the program, delete its folder, and remove any startup shortcut or scheduled task that launches it.<br>3. <strong>If you need it, update to the newest release.</strong> Download only from the official <a href="https://github.com/rejetto/hfs/releases" target="_blank" rel="noopener">HFS releases page</a>. Anything from 3.0.0 through 3.2.0 is vulnerable.<br>4. <strong>Take it off the open internet.</strong> Close any router port-forward pointing at that PC. If outsiders need files, a business file-sharing service with sign-in and MFA is a better fit than a server on someone's desk.<br>5. <strong>Ask your IT provider in writing.</strong> Is HFS on any of our computers or servers? What version? Was it reachable from the internet before it was updated?<br>6. <strong>If it was exposed and out of date, treat that PC as compromised.</strong> Our own advice: disconnect it from the network, change the passwords used on it, check for accounts and programs you didn't add, and have it cleaned or rebuilt before it goes back on the network.</p>
+    <p>Not sure what's quietly running on your office computers? Call us at +1 (925) 248-3463.</p>
+  </div>
+  <div class="article-sources">
+    Sources: <a href="https://www.cisa.gov/news-events/alerts/2026/11/30/cisa-adds-two-known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener">CISA: CISA Adds Two Known Exploited Vulnerabilities to Catalog, Nov. 30, 2026</a> &middot; <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-61500" target="_blank" rel="noopener">NIST NVD: CVE-2026-61500</a> &middot; <a href="https://www.bleepingcomputer.com/news/security/cisa-orders-feds-to-patch-critical-hfs-flaw-exploited-in-attacks-by-thursday/" target="_blank" rel="noopener">BleepingComputer: CISA orders federal agencies to patch HFS servers by Thursday, Dec. 1, 2026</a> &middot; <a href="https://thehackernews.com/2026/12/hackers-exploit-rejetto-hfs-to-target.html" target="_blank" rel="noopener">The Hacker News: Hackers Exploit Rejetto HFS to Target Check Point Servers as CISA Flags Two Flaws, Dec. 1, 2026</a> &middot; <a href="https://github.com/rejetto/hfs/releases/tag/v3.2.1" target="_blank" rel="noopener">Rejetto HFS 3.2.1 release notes, July 13, 2026</a> &middot; <a href="https://github.com/rejetto/hfs/releases" target="_blank" rel="noopener">Rejetto HFS releases</a>
+  </div>
+  <a href="/#briefing" class="btn btn-ghost btn-sm back-link">← All Briefings</a>
+</article>
+
+</body>
+</html>

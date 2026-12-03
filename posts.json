@@ -1,5 +1,45 @@
 [
   {
+    "date": "2026-12-03",
+    "tag": "Advisory",
+    "read": "3 min",
+    "title": "Your IT provider's Veeam backup console may have two critical flaws that are now reported under attack. Ask them today if it's on version 9.3",
+    "dek": "Canada's Cyber Centre says two critical flaws in Veeam Service Provider Console, the tool many IT providers use to run their customers' backups, are reported exploited. The fix has been out since August, with no patch for older versions. Here's what to ask your provider and what to check if you run it yourself.",
+    "body": [
+      "If an IT provider handles your backups, there's a good chance they use Veeam. Many providers run a tool called Veeam Service Provider Console (VSPC) to manage all their customers' backup agents from one screen. Two critical flaws in that console are now reported to be under attack, and the computer running it sits close to your backup credentials.",
+      "<strong>What happened.</strong> On Dec. 2, Canada's Cyber Centre <a href=\"https://www.cyber.gc.ca/en/alerts-advisories/veeam-security-advisory-av26-777\" target=\"_blank\" rel=\"noopener\">updated its Veeam advisory</a> to say \"open-source reporting indicates that CVE-2026-58072 and CVE-2026-58073 are being exploited in the wild.\" Veeam <a href=\"https://www.veeam.com/kb4893\" target=\"_blank\" rel=\"noopener\">fixed both on Aug. 4</a>. Per Veeam, one lets an attacker with no login \"impersonate a managed agent and obtain that agent's credentials\" (rated 9.5 of 10), and the other allows writing files on the management server, \"which can lead to remote code execution\" (rated 9.0).",
+      "<strong>What we don't know yet.</strong> No public report names who is attacking or how many providers were hit. <a href=\"https://www.rescana.com/post/veeam-service-provider-console-cve-2026-58072-and-cve-2026-58073-reported-exploited-update-now\" target=\"_blank\" rel=\"noopener\">Rescana notes</a> that Veeam's own article doesn't mention attacks and that CISA hadn't added either flaw to its exploited list as of Dec. 2. That's not a reason to wait. The fix has been out for four months.",
+      "<strong>Why it matters if you're a small business.</strong> Your backups are your way back from ransomware. A console that manages backup agents for many customers is exactly the kind of target attackers like, because one break-in can reach every customer behind it.",
+      "<strong>The fix.</strong> Every version 9 build up to 9.2.1.33875 is affected. The fix is VSPC <a href=\"https://www.veeam.com/kb4893\" target=\"_blank\" rel=\"noopener\">9.3 (build 9.3.0.35057)</a> or later, and the newest build on <a href=\"https://www.veeam.com/kb4464\" target=\"_blank\" rel=\"noopener\">Veeam's build list</a> is 9.3 Patch 1 (9.3.0.35706, Sept. 4). <a href=\"https://bishopfox.com/blog/a-guid-is-not-a-credential-unauthenticated-rce-in-veeam-service-provider-console\" target=\"_blank\" rel=\"noopener\">Bishop Fox</a>, which published research on the pair, points out there is no 9.2 patch, so this is a version upgrade, not a quick hotfix.",
+      "<strong>Action items for today.</strong><br>1. <strong>Ask your IT provider in writing.</strong> Do you use Veeam Service Provider Console to manage our backups? What build is it on? When was it upgraded to 9.3?<br>2. <strong>Ask whether the console is reachable from the internet,</strong> and if so, who can reach it. Fewer open doors means fewer ways in.<br>3. <strong>If you run VSPC yourself,</strong> this PowerShell command on the server shows the installed version:",
+      "<pre><code>Get-ItemProperty HKLM:\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\*, HKLM:\\Software\\WOW6432Node\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\* | Where-Object DisplayName -like \"*Service Provider Console*\" | Select-Object DisplayName, DisplayVersion</code></pre>",
+      "Anything below 9.3.0.35057 needs the upgrade. Follow Veeam's upgrade guidance and read <a href=\"https://www.veeam.com/kb4893\" target=\"_blank\" rel=\"noopener\">KB4893</a> first.<br>4. <strong>Ask if the backup credentials were changed</strong> after the upgrade, if the console was out of date and reachable from the internet. Those are the credentials an attacker would go after.<br>5. <strong>Make sure one backup copy is offline or can't be changed.</strong> Ask your provider if you have one, and when they last test-restored a file for you.",
+      "Not sure who's watching your backups, or how? Call us at +1 (925) 248-3463."
+    ],
+    "sources": [
+      [
+        "Canadian Centre for Cyber Security: Veeam security advisory (AV26-777) \u2013 Update 1, Dec. 2, 2026",
+        "https://www.cyber.gc.ca/en/alerts-advisories/veeam-security-advisory-av26-777"
+      ],
+      [
+        "Veeam KB4893: Vulnerabilities Resolved in Veeam Service Provider Console 9.3, Aug. 4, 2026",
+        "https://www.veeam.com/kb4893"
+      ],
+      [
+        "Veeam KB4464: Build Numbers and Versions of Veeam Service Provider Console",
+        "https://www.veeam.com/kb4464"
+      ],
+      [
+        "Bishop Fox: A GUID is Not a Credential: Unauthenticated RCE in Veeam Service Provider Console",
+        "https://bishopfox.com/blog/a-guid-is-not-a-credential-unauthenticated-rce-in-veeam-service-provider-console"
+      ],
+      [
+        "Rescana: Veeam Service Provider Console CVE-2026-58072 and CVE-2026-58073 Reported Exploited",
+        "https://www.rescana.com/post/veeam-service-provider-console-cve-2026-58072-and-cve-2026-58073-reported-exploited-update-now"
+      ]
+    ]
+  },
+  {
     "date": "2026-12-02",
     "tag": "Advisory",
     "read": "3 min",

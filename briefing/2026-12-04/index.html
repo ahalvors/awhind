@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Huntress says a November campaign tricked people into typing a code on Microsoft&#039;s real sign-in page, then registered the attacker&#039;s own Windows device in their company&#039;s Microsoft 365. That device keeps access after a password reset. Here&#039;s how to check your tenant in five minutes and close the door.">
+<title>A phishing trick that hides behind Microsoft&#039;s real sign-in page planted rogue devices in 305 Microsoft 365 tenants. A password reset won&#039;t remove them — AWHIND Daily Briefing</title>
+<link rel="canonical" href="https://awhind.com/briefing/2026-12-04/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='16' fill='%230B0F17'/%3E%3Ccircle cx='50' cy='50' r='16' fill='%23DD4E1E'/%3E%3C/svg%3E">
+
+<!-- Open Graph -->
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://awhind.com/briefing/2026-12-04/">
+<meta property="og:title" content="A phishing trick that hides behind Microsoft&#039;s real sign-in page planted rogue devices in 305 Microsoft 365 tenants. A password reset won&#039;t remove them">
+<meta property="og:description" content="Huntress says a November campaign tricked people into typing a code on Microsoft&#039;s real sign-in page, then registered the attacker&#039;s own Windows device in their company&#039;s Microsoft 365. That device keeps access after a password reset. Here&#039;s how to check your tenant in five minutes and close the door.">
+<meta property="og:site_name" content="AWHIND">
+
+<!-- Twitter Card -->
+<meta name="twitter:title" content="A phishing trick that hides behind Microsoft&#039;s real sign-in page planted rogue devices in 305 Microsoft 365 tenants. A password reset won&#039;t remove them">
+<meta name="twitter:description" content="Huntress says a November campaign tricked people into typing a code on Microsoft&#039;s real sign-in page, then registered the attacker&#039;s own Windows device in their company&#039;s Microsoft 365. That device keeps access after a password reset. Here&#039;s how to check your tenant in five minutes and close the door.">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "A phishing trick that hides behind Microsoft's real sign-in page planted rogue devices in 305 Microsoft 365 tenants. A password reset won't remove them",
+  "description": "Huntress says a November campaign tricked people into typing a code on Microsoft's real sign-in page, then registered the attacker's own Windows device in their company's Microsoft 365. That device keeps access after a password reset. Here's how to check your tenant in five minutes and close the door.",
+  "datePublished": "2026-12-04",
+  "url": "https://awhind.com/briefing/2026-12-04/",
+  "author": {
+    "@type": "Organization",
+    "name": "AWHIND",
+    "url": "https://awhind.com",
+    "telephone": "+19252483463"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "AWHIND",
+    "url": "https://awhind.com",
+    "telephone": "+19252483463"
+  }
+}
+</script>
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+
+  :root{
+    --bg:#F1F2ED;
+    --bg-elevated:#FFFFFF;
+    --bg-sunken:#E7E8E1;
+    --text:#0B0F17;
+    --text-secondary:#566072;
+    --text-tertiary:#848d9b;
+    --line:#D9DAD2;
+    --line-strong:#c2c4ba;
+    --accent:#DD4E1E;
+    --accent-contrast:#FFFFFF;
+    --shadow: 0 1px 2px rgba(11,15,23,.04), 0 8px 24px rgba(11,15,23,.06);
+    --serif: 'Newsreader', Georgia, 'Times New Roman', serif;
+    --sans: 'IBM Plex Sans', -apple-system, 'Segoe UI', Roboto, sans-serif;
+    --mono: 'IBM Plex Mono', 'SF Mono', Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#0A0D14;
+      --bg-elevated:#12161F;
+      --bg-sunken:#080A10;
+      --text:#EEF0F4;
+      --text-secondary:#9AA3B4;
+      --text-tertiary:#6d7688;
+      --line:#232838;
+      --line-strong:#323951;
+      --accent:#FF7A47;
+      --accent-contrast:#0A0D14;
+      --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 28px rgba(0,0,0,.4);
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#0A0D14;
+    --bg-elevated:#12161F;
+    --bg-sunken:#080A10;
+    --text:#EEF0F4;
+    --text-secondary:#9AA3B4;
+    --text-tertiary:#6d7688;
+    --line:#232838;
+    --line-strong:#323951;
+    --accent:#FF7A47;
+    --accent-contrast:#0A0D14;
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 28px rgba(0,0,0,.4);
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0; background:var(--bg); color:var(--text);
+    font-family:var(--sans); font-size:16px; line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;}
+  h1,h2{font-family:var(--serif); font-weight:500; margin:0; text-wrap:balance; letter-spacing:-0.01em;}
+  .mono{font-family:var(--mono);}
+  .wrap{max-width:1120px; margin:0 auto; padding:0 28px;}
+  .btn{
+    display:inline-flex; align-items:center; gap:8px; font-family:var(--mono); font-size:13px;
+    letter-spacing:.04em; text-transform:uppercase; padding:12px 20px; border-radius:2px;
+    text-decoration:none; cursor:pointer; border:1px solid transparent;
+  }
+  .btn-ghost{border-color:var(--line-strong); color:var(--text);}
+  .btn-ghost:hover{border-color:var(--accent); color:var(--accent);}
+  .btn-sm{padding:8px 14px; font-size:11px;}
+
+  nav.wrap{display:flex; align-items:center; justify-content:space-between; padding-top:18px; padding-bottom:18px;}
+  .brand{font-family:var(--serif); font-weight:600; font-size:21px; letter-spacing:-.01em; text-decoration:none; color:var(--text); display:flex; align-items:center; gap:9px;}
+  .brand .mark{width:9px;height:9px;background:var(--accent);display:inline-block;}
+
+  article{max-width:720px; margin:44px auto; padding:0 28px;}
+  .meta{font-family:var(--mono); font-size:11.5px; color:var(--text-tertiary); letter-spacing:.03em; margin-bottom:16px;}
+  article h1{font-size:32px; line-height:1.15;}
+  .dek{font-size:16px; color:var(--text-secondary); margin-top:14px; font-family:var(--serif); font-style:italic;}
+  .article-body{margin-top:28px; font-size:15.5px; color:var(--text); max-width:60ch;}
+  .article-body p{margin:0 0 18px;}
+  .article-body strong{font-weight:600;}
+  .article-body .stat-inline{font-family:var(--mono); color:var(--accent); font-weight:600;}
+  .article-body pre{font-family:var(--mono); font-size:13px; line-height:1.45; background:var(--bg-sunken); border:1px solid var(--line); padding:14px 16px; overflow-x:auto; margin:0 0 18px; white-space:pre;}
+  .article-body pre code{font-family:inherit; font-size:inherit;}
+  .article-sources{margin-top:32px; padding-top:20px; border-top:1px solid var(--line); font-size:12px; color:var(--text-tertiary);}
+  .article-sources a{color:var(--text-secondary); text-decoration:underline; text-decoration-color:var(--line-strong);}
+  .back-link{margin-top:32px; display:inline-block;}
+</style>
+<meta property="og:image" content="https://awhind.com/images/og/briefing/2026-12-04.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Preview card: A phishing trick that hides behind Microsoft&#039;s real sign-in page planted rogue devices in 305 Microsoft 365 tenants. A password reset won&#039;t remove them">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@awhxtech">
+<meta name="twitter:image" content="https://awhind.com/images/og/briefing/2026-12-04.png">
+<meta name="twitter:image:alt" content="Preview card: A phishing trick that hides behind Microsoft&#039;s real sign-in page planted rogue devices in 305 Microsoft 365 tenants. A password reset won&#039;t remove them">
+</head>
+<body>
+
+<nav class="wrap">
+  <a href="/" class="brand"><span class="mark"></span>AWHIND</a>
+  <div>
+    <a href="/#briefing" class="btn btn-ghost btn-sm">← All Briefings</a>
+  </div>
+</nav>
+
+<article>
+  <div class="meta">Dec 4, 2026 &middot; Advisory &middot; 3 min read</div>
+  <h1>A phishing trick that hides behind Microsoft's real sign-in page planted rogue devices in 305 Microsoft 365 tenants. A password reset won't remove them</h1>
+  <div class="dek">Huntress says a November campaign tricked people into typing a code on Microsoft's real sign-in page, then registered the attacker's own Windows device in their company's Microsoft 365. That device keeps access after a password reset. Here's how to check your tenant in five minutes and close the door.</div>
+  <div class="article-body">
+    <p>Most of us were taught to check the web address before signing in. This attack passes that test. The victim is sent to Microsoft's real sign-in page and asked to type a short code. Typing it hands the attacker a working sign-in, and in this campaign the attacker used it to add their own computer to the company's Microsoft 365.</p>
+    <p><strong>What happened.</strong> On Dec. 3, the security firm <a href="https://www.huntress.com/blog/device-code-phishing-m365-registrations" target="_blank" rel="noopener">Huntress reported</a> that "throughout November 2026, we observed 468 registrations across 326 identities in 305 organizations." Each one was an attacker's device added to a victim's Microsoft Entra ID (the sign-in system behind Microsoft 365). <a href="https://www.bleepingcomputer.com/news/security/device-code-phishing-campaign-plants-rogue-devices-in-305-entra-tenants/" target="_blank" rel="noopener">BleepingComputer</a> reports that after getting in, the attacker went after OneDrive, SharePoint and Exchange.</p>
+    <p><strong>Why a password reset isn't enough.</strong> A registered device gets a long-lasting sign-in token. Huntress says that token "keeps working after a password reset" when it came from a phished code, and "the device has to be deleted." So the usual response, reset the password and move on, leaves the attacker inside.</p>
+    <p><strong>What the rogue devices look like.</strong> Per Huntress, most are named `MH-` followed by 16 letters and numbers (for example `MH-51FB898341CEA47A`), and every one reported Windows build 10.0.19041.928, a Windows 10 version that left Microsoft support in 2021. A real, updated company PC won't show that build.</p>
+    <p><strong>Action items for today.</strong><br>1. <strong>Look for rogue devices.</strong> In the <a href="https://entra.microsoft.com" target="_blank" rel="noopener">Microsoft Entra admin center</a>, go to Devices > All devices and sort by registration date. Look for names starting with `MH-` or an OS version of 10.0.19041.928. Or run this in PowerShell with the Microsoft Graph module:</p>
+    <pre><code>Connect-MgGraph -Scopes "Device.Read.All"
+Get-MgDevice -All -Property DisplayName,OperatingSystemVersion,RegistrationDateTime,Id | Where-Object { $_.DisplayName -like "MH-*" -or $_.OperatingSystemVersion -eq "10.0.19041.928" } | Select-Object DisplayName, OperatingSystemVersion, RegistrationDateTime, Id</code></pre>
+    <p>2. <strong>If you find one, delete the device first,</strong> then revoke that user's sessions and reset their password. Huntress and BleepingComputer both put device removal first, because the token survives a password reset.<br>3. <strong>Block the sign-in method if you don't use it.</strong> Microsoft <a href="https://learn.microsoft.com/en-us/entra/identity/conditional-access/policy-block-authentication-flows" target="_blank" rel="noopener">recommends</a> getting "as close as possible to a unilateral block on device code flow" with a Conditional Access policy (Conditions > Authentication flows > Device code flow > Block access). Start it in Report-only mode and exclude your emergency admin account. Conditional Access needs Microsoft Entra ID P1, which comes with Microsoft 365 Business Premium.<br>4. <strong>Tell your staff one rule:</strong> never type a sign-in code that someone else sent you. Only enter a code on a screen you started yourself, like a TV or conference-room device you're setting up.<br>5. <strong>If an IT provider runs your Microsoft 365,</strong> ask them in writing whether they checked for these devices and whether device code sign-in is blocked.</p>
+    <p>Not sure what's registered in your Microsoft 365? Call us at +1 (925) 248-3463.</p>
+  </div>
+  <div class="article-sources">
+    Sources: <a href="https://www.huntress.com/blog/device-code-phishing-m365-registrations" target="_blank" rel="noopener">Huntress: M365 Device Code Phishing Campaign Leads to Hundreds of Rogue Entra ID Registrations</a> &middot; <a href="https://www.bleepingcomputer.com/news/security/device-code-phishing-campaign-plants-rogue-devices-in-305-entra-tenants/" target="_blank" rel="noopener">BleepingComputer: Device-code phishing campaign plants rogue devices in 305 Entra tenants, Dec. 3, 2026</a> &middot; <a href="https://www.helpnetsecurity.com/2026/12/04/microsoft-entra-id-device-code-phishing/" target="_blank" rel="noopener">Help Net Security: Hackers plant rogue devices in Microsoft Entra ID across 305 organizations, Dec. 4, 2026</a> &middot; <a href="https://learn.microsoft.com/en-us/entra/identity/conditional-access/policy-block-authentication-flows" target="_blank" rel="noopener">Microsoft Learn: Block authentication flows with Conditional Access policy</a>
+  </div>
+  <a href="/#briefing" class="btn btn-ghost btn-sm back-link">← All Briefings</a>
+</article>
+
+</body>
+</html>

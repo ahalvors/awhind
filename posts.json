@@ -1,5 +1,40 @@
 [
   {
+    "date": "2026-12-04",
+    "tag": "Advisory",
+    "read": "3 min",
+    "title": "A phishing trick that hides behind Microsoft's real sign-in page planted rogue devices in 305 Microsoft 365 tenants. A password reset won't remove them",
+    "dek": "Huntress says a November campaign tricked people into typing a code on Microsoft's real sign-in page, then registered the attacker's own Windows device in their company's Microsoft 365. That device keeps access after a password reset. Here's how to check your tenant in five minutes and close the door.",
+    "body": [
+      "Most of us were taught to check the web address before signing in. This attack passes that test. The victim is sent to Microsoft's real sign-in page and asked to type a short code. Typing it hands the attacker a working sign-in, and in this campaign the attacker used it to add their own computer to the company's Microsoft 365.",
+      "<strong>What happened.</strong> On Dec. 3, the security firm <a href=\"https://www.huntress.com/blog/device-code-phishing-m365-registrations\" target=\"_blank\" rel=\"noopener\">Huntress reported</a> that \"throughout November 2026, we observed 468 registrations across 326 identities in 305 organizations.\" Each one was an attacker's device added to a victim's Microsoft Entra ID (the sign-in system behind Microsoft 365). <a href=\"https://www.bleepingcomputer.com/news/security/device-code-phishing-campaign-plants-rogue-devices-in-305-entra-tenants/\" target=\"_blank\" rel=\"noopener\">BleepingComputer</a> reports that after getting in, the attacker went after OneDrive, SharePoint and Exchange.",
+      "<strong>Why a password reset isn't enough.</strong> A registered device gets a long-lasting sign-in token. Huntress says that token \"keeps working after a password reset\" when it came from a phished code, and \"the device has to be deleted.\" So the usual response, reset the password and move on, leaves the attacker inside.",
+      "<strong>What the rogue devices look like.</strong> Per Huntress, most are named `MH-` followed by 16 letters and numbers (for example `MH-51FB898341CEA47A`), and every one reported Windows build 10.0.19041.928, a Windows 10 version that left Microsoft support in 2021. A real, updated company PC won't show that build.",
+      "<strong>Action items for today.</strong><br>1. <strong>Look for rogue devices.</strong> In the <a href=\"https://entra.microsoft.com\" target=\"_blank\" rel=\"noopener\">Microsoft Entra admin center</a>, go to Devices > All devices and sort by registration date. Look for names starting with `MH-` or an OS version of 10.0.19041.928. Or run this in PowerShell with the Microsoft Graph module:",
+      "<pre><code>Connect-MgGraph -Scopes \"Device.Read.All\"\nGet-MgDevice -All -Property DisplayName,OperatingSystemVersion,RegistrationDateTime,Id | Where-Object { $_.DisplayName -like \"MH-*\" -or $_.OperatingSystemVersion -eq \"10.0.19041.928\" } | Select-Object DisplayName, OperatingSystemVersion, RegistrationDateTime, Id</code></pre>",
+      "2. <strong>If you find one, delete the device first,</strong> then revoke that user's sessions and reset their password. Huntress and BleepingComputer both put device removal first, because the token survives a password reset.<br>3. <strong>Block the sign-in method if you don't use it.</strong> Microsoft <a href=\"https://learn.microsoft.com/en-us/entra/identity/conditional-access/policy-block-authentication-flows\" target=\"_blank\" rel=\"noopener\">recommends</a> getting \"as close as possible to a unilateral block on device code flow\" with a Conditional Access policy (Conditions > Authentication flows > Device code flow > Block access). Start it in Report-only mode and exclude your emergency admin account. Conditional Access needs Microsoft Entra ID P1, which comes with Microsoft 365 Business Premium.<br>4. <strong>Tell your staff one rule:</strong> never type a sign-in code that someone else sent you. Only enter a code on a screen you started yourself, like a TV or conference-room device you're setting up.<br>5. <strong>If an IT provider runs your Microsoft 365,</strong> ask them in writing whether they checked for these devices and whether device code sign-in is blocked.",
+      "Not sure what's registered in your Microsoft 365? Call us at +1 (925) 248-3463."
+    ],
+    "sources": [
+      [
+        "Huntress: M365 Device Code Phishing Campaign Leads to Hundreds of Rogue Entra ID Registrations",
+        "https://www.huntress.com/blog/device-code-phishing-m365-registrations"
+      ],
+      [
+        "BleepingComputer: Device-code phishing campaign plants rogue devices in 305 Entra tenants, Dec. 3, 2026",
+        "https://www.bleepingcomputer.com/news/security/device-code-phishing-campaign-plants-rogue-devices-in-305-entra-tenants/"
+      ],
+      [
+        "Help Net Security: Hackers plant rogue devices in Microsoft Entra ID across 305 organizations, Dec. 4, 2026",
+        "https://www.helpnetsecurity.com/2026/12/04/microsoft-entra-id-device-code-phishing/"
+      ],
+      [
+        "Microsoft Learn: Block authentication flows with Conditional Access policy",
+        "https://learn.microsoft.com/en-us/entra/identity/conditional-access/policy-block-authentication-flows"
+      ]
+    ]
+  },
+  {
     "date": "2026-12-03",
     "tag": "Advisory",
     "read": "3 min",

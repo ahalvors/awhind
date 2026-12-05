@@ -1,5 +1,42 @@
 [
   {
+    "date": "2026-12-05",
+    "tag": "Advisory",
+    "read": "3 min",
+    "title": "Attackers are using a flaw in Acronis's backup add-on for cPanel and Plesk. If your website runs on its own server, ask who checks that plugin",
+    "dek": "Acronis says a flaw in its backup add-on for the cPanel and Plesk website control panels is being used in limited, targeted attacks. A fix is out, but people on the newest cPanel version have to step back one version to get it. Here's who needs to act and what to check.",
+    "body": [
+      "Lots of small-business websites and email boxes live on a server managed through cPanel or Plesk, the control panels web hosts use to run sites. Many of those servers back up with an Acronis add-on. That add-on now has a flaw attackers are using.",
+      "<strong>What happened.</strong> On Dec. 3, Acronis <a href=\"https://security-advisory.acronis.com/advisories/SEC-12645\" target=\"_blank\" rel=\"noopener\">published an advisory</a> for a flaw in its Acronis Backup plugin for cPanel & WHM and its Acronis Backup extension for Plesk. It lets an attacker read sensitive information without logging in. Acronis says, \"Exploitation of this vulnerability has been detected in the wild in limited, targeted attacks against Acronis Backup plugin for cPanel & WHM deployments.\" The same day, <a href=\"https://www.cisa.gov/news-events/alerts/2026/12/03/cisa-adds-one-known-exploited-vulnerability-catalog\" target=\"_blank\" rel=\"noopener\">CISA added it</a> (CVE-2026-87887) to its list of flaws known to be used in attacks.",
+      "<strong>Why it matters to you.</strong> <a href=\"https://www.helpnetsecurity.com/2026/12/04/acronis-backup-plugin-vulnerability-exploited-cve-2026-87887/\" target=\"_blank\" rel=\"noopener\">Help Net Security</a> notes Acronis is popular with web hosts and IT providers, who resell its backups under their own brand. So you may be running it without knowing the name. Backups hold copies of your website, databases and mailboxes, which is exactly what an attacker wants to read. This is also the second exploited flaw in these plugins this year. Acronis fixed another one in September.",
+      "<strong>Who needs to act.</strong> If your site is on ordinary shared hosting, your host runs the server, and the job is theirs. If you have your own server (a VPS or dedicated server) with cPanel or Plesk, you or your IT person own this.",
+      "<strong>Action items for today.</strong><br>1. <strong>Check the version.</strong> On a cPanel server, run this as root:",
+      "<pre><code>rpm -q acronis-backup-cpanel</code></pre>",
+      "On a Plesk server, run `plesk bin extension --list` and look for the Acronis Backup line.<br>2. <strong>Update to the fixed build.</strong> cPanel & WHM on version 1.9.3: update to build 1.9.3.1031. Plesk: update to build 1.8.12-659. If it isn't in the Plesk Extension Catalog yet, the advisory links Acronis's command-line install steps.<br>3. <strong>On cPanel version 1.9.4? Step back one version.</strong> Acronis says a fixed 1.9.4 build is still being prepared and advises downgrading to the patched 1.9.3 build with this command, run as root:",
+      "<pre><code>rpm -Uvh --oldpackage 'https://dl.acronis.com/u/ci/cpanel/stable/rpm/acronis-backup-cpanel-1.9.3-1031.el7.x86_64.rpm'</code></pre>",
+      "4. <strong>Look for signs someone got in.</strong> Acronis advises checking for unexpected changes to protection plans and for unknown pre/post commands in Backup Options. A command you didn't add there is a red flag. Call for help before you delete anything.<br>5. <strong>If a host or IT provider runs your server,</strong> ask them in writing whether the Acronis plugin is installed, what build it's on now, and whether they checked Backup Options for unknown commands.",
+      "Not sure what's backing up your website? Call us at +1 (925) 248-3463."
+    ],
+    "sources": [
+      [
+        "Acronis Security Advisory SEC-12645",
+        "https://security-advisory.acronis.com/advisories/SEC-12645"
+      ],
+      [
+        "CISA: CISA Adds One Known Exploited Vulnerability to Catalog, Dec. 3, 2026",
+        "https://www.cisa.gov/news-events/alerts/2026/12/03/cisa-adds-one-known-exploited-vulnerability-catalog"
+      ],
+      [
+        "BleepingComputer: Hackers exploit new Acronis Backup vulnerability in the wild, Dec. 4, 2026",
+        "https://www.bleepingcomputer.com/news/security/acronis-warns-of-new-backup-plugin-flaw-exploited-in-attacks/"
+      ],
+      [
+        "Help Net Security: Attackers exploit new Acronis backup plugin vulnerability (CVE-2026-87887), Dec. 4, 2026",
+        "https://www.helpnetsecurity.com/2026/12/04/acronis-backup-plugin-vulnerability-exploited-cve-2026-87887/"
+      ]
+    ]
+  },
+  {
     "date": "2026-12-04",
     "tag": "Advisory",
     "read": "3 min",
